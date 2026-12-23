@@ -113,6 +113,67 @@ main{padding:6px clamp(18px,4vw,54px) 90px}
 #screensaver .sub{color:var(--muted);font-size:clamp(16px,2.4vw,24px)}
 .empty{color:var(--muted);padding:18px 4px;line-height:1.55}
 @media(max-width:700px){.nav{display:none}.date{display:none}.hero-art{opacity:.35}.hint{font-size:12px}}
+
+/* ===== Liquid Glass everywhere ===== */
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(42% 34% at 18% 22%,rgba(34,211,238,.34),transparent 70%),radial-gradient(40% 36% at 84% 16%,rgba(236,72,153,.30),transparent 70%),radial-gradient(48% 42% at 55% 88%,rgba(139,92,246,.38),transparent 72%);filter:blur(30px) saturate(1.5);animation:auroraDrift 26s ease-in-out infinite alternate}
+@keyframes auroraDrift{from{transform:translate(-2%,-1%) scale(1)}to{transform:translate(2%,2%) scale(1.08)}}
+.glass,.topbar,.sheet,.tile,.hero-in,.hint,.iconbtn,.navbtn,.choice,.profile,.searchbox,.field input,.bigbtn.ghost,.coinpill,#kbPanel,.key,.storecard,#editBar,.avatar{backdrop-filter:blur(20px) saturate(1.7);-webkit-backdrop-filter:blur(20px) saturate(1.7);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 16px 40px rgba(0,0,0,.35)}
+.topbar{margin:14px clamp(12px,3vw,40px) 4px;border-radius:26px;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05));position:sticky;top:12px}
+main{padding-top:14px}
+.tile{background:rgba(255,255,255,.10)}
+.tile::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,.04) 42%,transparent 65%);pointer-events:none;z-index:1}
+.hero{border:1px solid rgba(255,255,255,.30);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 28px 70px rgba(0,0,0,.5)}
+.hero-in{background:linear-gradient(145deg,rgba(255,255,255,.20),rgba(255,255,255,.06));border-radius:26px;padding:clamp(18px,3vw,34px)}
+.hero-tag{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35)}
+.sheet{background:linear-gradient(150deg,rgba(38,34,72,.62),rgba(14,14,34,.58))}
+.overlay{background:rgba(4,5,18,.45);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5)}
+.iconbtn,.navbtn,.choice,.profile{background:linear-gradient(145deg,rgba(255,255,255,.20),rgba(255,255,255,.06))}
+.searchbox,.field input{background:rgba(255,255,255,.10)}
+.hint{background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(20,18,44,.45))}
+.focusable.focused{box-shadow:0 0 0 3px rgba(255,255,255,.95),0 0 0 7px rgba(168,85,247,.75),0 0 34px rgba(168,85,247,.65),inset 0 1px 0 rgba(255,255,255,.7),0 20px 46px rgba(0,0,0,.5)}
+.coinpill{display:flex;align-items:center;gap:7px;padding:10px 16px;border-radius:999px;font-weight:900;background:linear-gradient(145deg,rgba(250,204,21,.34),rgba(255,255,255,.08));color:#fde68a}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .topbar,.sheet,.hero-in,.hint,#kbPanel,#editBar{background:rgba(18,18,40,.94)}
+ .tile,.iconbtn,.navbtn,.choice,.profile,.key,.storecard{background-color:rgba(34,32,66,.94)}
+}
+/* Store */
+.storehead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.storebalance{font-size:20px;font-weight:900;color:#fde68a}
+.storegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:16px}
+.storecard{border-radius:22px;padding:16px;background:linear-gradient(150deg,rgba(255,255,255,.17),rgba(255,255,255,.05));display:flex;flex-direction:column;gap:7px}
+.storecard .sicon{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font-size:32px;border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 24px rgba(0,0,0,.35)}
+.storecard h3{font-size:18px}.storecard .meta{color:var(--muted);font-size:13px;line-height:1.5}
+.stars{color:#facc15;letter-spacing:2px}
+.buybtn{margin-top:auto;padding:12px 18px;border-radius:999px;font-weight:900;background:linear-gradient(135deg,#facc15,#f97316);color:#231300;border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 24px rgba(249,115,22,.35)}
+.buybtn.owned{background:linear-gradient(135deg,rgba(34,197,94,.85),rgba(21,128,61,.85));color:#fff}
+.buybtn.small{padding:9px 14px;font-size:14px}
+.storebtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+/* Custom keyboard */
+#kbPanel{position:fixed;left:50%;transform:translate(-50%,120%);bottom:14px;z-index:75;width:min(880px,96vw);border-radius:28px;padding:16px clamp(12px,2.5vw,26px) 20px;background:linear-gradient(155deg,rgba(52,46,96,.58),rgba(12,12,34,.62));transition:transform .28s ease}
+#kbPanel.open{transform:translate(-50%,0)}
+#kbDisplay{min-height:30px;font-size:19px;font-weight:750;padding:4px 8px 12px;word-break:break-all}
+#kbDisplay small{display:block;color:var(--muted);font-size:12.5px;font-weight:600}
+.kbrow{display:flex;gap:8px;justify-content:center;margin-bottom:8px}
+.key{flex:1;max-width:74px;min-height:54px;border-radius:15px;font-size:19px;font-weight:800;background:linear-gradient(155deg,rgba(255,255,255,.26),rgba(255,255,255,.07));color:#fff;display:grid;place-items:center;padding:6px 2px}
+.key.wide{flex:2.6;max-width:none}.key.med{flex:1.7;max-width:150px;font-size:15px}
+.key.done{background:linear-gradient(135deg,#a855f7,#ec4899)}
+.key.on{background:linear-gradient(135deg,#22d3ee,#2563eb)}
+@media(max-width:700px){.key{min-height:46px;font-size:16px;border-radius:12px}.kbrow{gap:5px}}
+/* Edit sheet + reorder mode */
+.glyphpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:9px;margin-bottom:16px}
+.glyphbtn{height:54px;border-radius:15px;font-size:27px;background:linear-gradient(150deg,rgba(255,255,255,.20),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(14px) saturate(1.6)}
+.glyphbtn.sel{box-shadow:0 0 0 3px #fff,0 0 22px rgba(168,85,247,.8)}
+.editpreview{display:flex;gap:18px;align-items:center;margin-bottom:20px;flex-wrap:wrap}
+.editpreview .tile{width:196px}
+.editbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+body.editing .tile[data-app-id]{animation:jiggle .32s ease-in-out infinite alternate}
+body.editing .tile.selected{animation:none;outline:4px solid #facc15;outline-offset:3px;transform:scale(1.09);z-index:6}
+@keyframes jiggle{from{transform:rotate(-1.1deg)}to{transform:rotate(1.1deg)}}
+#editBar{position:fixed;left:50%;transform:translate(-50%,140%);bottom:16px;z-index:72;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;max-width:96vw;padding:12px 16px;border-radius:24px;background:linear-gradient(150deg,rgba(88,60,10,.55),rgba(20,16,44,.65));transition:transform .25s;font-size:14px}
+#editBar.open{transform:translate(-50%,0)}
+#editBar button{padding:10px 18px;border-radius:999px;font-weight:900;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35)}
+#editBar .doneb{background:#facc15;color:#231300}
+body.editing .hint{display:none}
 </style>
 </head>
 <body data-theme="aurora">
@@ -122,8 +183,10 @@ main{padding:6px clamp(18px,4vw,54px) 90px}
     <button class="navbtn focusable" id="navHome" type="button">Home</button>
     <button class="navbtn focusable" id="navApps" type="button">Apps</button>
     <button class="navbtn focusable" id="navGames" type="button">Games</button>
+    <button class="navbtn focusable" id="navStore" type="button">🛍 Store</button>
   </nav>
   <div class="topright">
+    <button class="coinpill focusable" id="coinPill" type="button" aria-label="Sai Coins — open Store">🪙 <span id="coinCount">500</span></button>
     <button class="iconbtn focusable" id="btnSearch" type="button" aria-label="Search">⌕</button>
     <button class="iconbtn focusable" id="btnAdd" type="button" aria-label="Add app">＋</button>
     <button class="iconbtn focusable" id="btnSettings" type="button" aria-label="Settings">⚙</button>
@@ -146,13 +209,13 @@ main{padding:6px clamp(18px,4vw,54px) 90px}
     <div class="dots" id="heroDots"></div>
   </section>
   <div id="rows"></div>
-  <p class="empty">Streaming tiles open that service's website — sign in there with your own account. Press <b>F</b> on any app to pin or unpin it from Favourites. Long-press (or right-click) a tile too.</p>
+  <p class="empty">Streaming tiles open that service's website — sign in there with your own account. Press <b>F</b> on any app to pin or unpin it from Favourites. Long-press a tile to move it and change its order. Right-click a tile to change its icon, colour and name. Spend free Sai Coins in the 🛍 Store!</p>
 </main>
-<div class="hint"><b>← ↑ ↓ →</b> move &nbsp;·&nbsp; <b>Enter</b> open &nbsp;·&nbsp; <b>F</b> favourite &nbsp;·&nbsp; <b>Esc</b> back</div>
+<div class="hint"><b>← ↑ ↓ →</b> move &nbsp;·&nbsp; <b>Enter</b> open &nbsp;·&nbsp; <b>F</b> favourite &nbsp;·&nbsp; <b>E</b> / long-press reorder &nbsp;·&nbsp; <b>Esc</b> back</div>
 <div class="overlay" id="searchOverlay" role="dialog" aria-label="Search apps">
   <div class="sheet">
     <button class="iconbtn close focusable" data-close type="button" aria-label="Close">✕</button>
-    <h2>Search</h2><p class="lede">Type an app name, then press ↓ and Enter to open it.</p>
+    <h2>Search</h2><p class="lede">Use the glass keyboard or type, then press Done and Enter to open an app.</p>
     <input class="searchbox" id="searchInput" type="search" placeholder="Search apps…" autocomplete="off">
     <div class="grid" id="searchResults"></div>
   </div>
@@ -198,6 +261,51 @@ main{padding:6px clamp(18px,4vw,54px) 90px}
       <button class="bigbtn ghost focusable" id="btnReset" type="button">Reset Sai TV</button>
     </div>
   </div>
+</div>
+
+<div class="overlay" id="storeOverlay" role="dialog" aria-label="Sai Store">
+  <div class="sheet" style="max-width:1120px">
+    <button class="iconbtn close focusable" data-close type="button" aria-label="Close">✕</button>
+    <h2>🛍 Sai Store</h2>
+    <p class="lede">Buy apps with <b>Sai Coins 🪙</b> — they are <b>free virtual coins, no real money ever</b>. Installed apps appear in your “Installed from Store” row.</p>
+    <div class="storehead">
+      <span class="storebalance">🪙 <span id="storeCoins">500</span> Sai Coins</span>
+      <button class="buybtn small focusable" id="dailyBonus" type="button">🎁 Daily bonus +100</button>
+      <span class="meta" style="color:var(--muted);font-size:13.5px">Earn +5 coins when you open an app (up to +50 a day).</span>
+    </div>
+    <input class="searchbox" id="storeSearch" type="search" placeholder="Search the Store…" autocomplete="off">
+    <div class="choices" id="storeCats"></div>
+    <div class="storegrid" id="storeGrid"></div>
+  </div>
+</div>
+<div class="overlay" id="editOverlay" role="dialog" aria-label="Edit app">
+  <div class="sheet">
+    <button class="iconbtn close focusable" data-close type="button" aria-label="Close">✕</button>
+    <h2>Edit app</h2><p class="lede">Change its icon, colour and name. It updates everywhere on Sai TV.</p>
+    <div class="editpreview"><div id="editPreview"></div>
+      <div class="field" style="flex:1;min-width:220px;margin:0"><label for="editName">App name</label>
+      <input id="editName" maxlength="30" placeholder="App name">
+      <div class="editbtns"><button class="bigbtn focusable" id="editRename" type="button">Save name</button></div></div>
+    </div>
+    <div class="field"><label>Icon</label><div class="glyphpick" id="glyphPick"></div></div>
+    <div class="field"><label>Tile colour</label><div class="swatches" id="editColors"></div></div>
+    <div class="editbtns">
+      <button class="choice focusable" id="editPin" type="button">⭐ Pin favourite</button>
+      <button class="choice focusable" id="editMove" type="button">↔ Move / change order</button>
+      <button class="choice focusable" id="editReset" type="button">↺ Reset icon</button>
+      <button class="choice focusable" id="editRemove" type="button" style="display:none">🗑 Remove app</button>
+    </div>
+  </div>
+</div>
+<div id="kbPanel" role="dialog" aria-label="On-screen keyboard">
+  <div id="kbDisplay"><small id="kbLabel">Keyboard</small><span id="kbText"></span></div>
+  <div id="kbKeys"></div>
+</div>
+<div id="editBar">
+  <span><b>Moving app:</b> ← → ↑ ↓ move it · drag it · <b>Enter</b> done · <b>I</b> change icon · <b>Esc</b> cancel</span>
+  <button class="doneb" id="editDone" type="button">✓ Done</button>
+  <button id="editIconBtn" type="button">🎨 Icon</button>
+  <button id="editCancel" type="button">Cancel</button>
 </div>
 <div id="screensaver"><div><div class="big" id="saverClock">--:--</div><div class="sub" id="saverDate"></div><div class="sub" style="margin-top:14px">Sai TV · press any key</div></div></div>
 <div class="toast" id="toast"></div>
@@ -261,34 +369,57 @@ let custom=store.get("custom",[]);
 let settings=Object.assign({theme:"aurora",compact:false,h24:false,saver:true},store.get("settings",{}));
 function favs(){return store.get("favs."+profileIdx,["youtube","homehub","blobjump","radiowave","roblox","spotify"])}
 function setFavs(f){store.set("favs."+profileIdx,f)}
-function allApps(){return APPS.concat(custom)}
-function appById(id){return allApps().find(a=>a.id===id)}
+function allApps(){return APPS.concat(custom,installedApps()).filter(a=>!isHidden(a))}
+function appById(id){return APPS.concat(custom,STORE_APPS).find(a=>a.id===id)}
 let toastT=null;
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2600)}
-function openApp(app){if(!app)return;toast("Opening "+app.name+"…");window.open(app.url,"_blank","noopener")}
-function tile(app){
- const b=document.createElement("button");b.type="button";b.className="tile focusable";b.dataset.appId=app.id;
- b.style.background="linear-gradient(135deg,"+app.c[0]+","+app.c[1]+")";
+function openApp(app){if(!app)return;const earned=earnCoins();toast("Opening "+viewApp(app).name+"…"+(earned?"  🪙 +5 Sai Coins ("+coins+" total)":""));window.open(app.url,"_blank","noopener")}
+function hexA(hex,a){const n=parseInt(hex.slice(1),16);return "rgba("+((n>>16)&255)+","+((n>>8)&255)+","+(n&255)+","+a+")"}
+function glassBg(c){return "linear-gradient(135deg,"+hexA(c[0],.58)+","+hexA(c[1],.58)+")"}
+let suppressClick=false;
+function tile(app,rowId){
+ const v=viewApp(app);
+ const b=document.createElement("button");b.type="button";b.className="tile focusable";b.dataset.appId=app.id;if(rowId)b.dataset.rowId=rowId;
+ b.style.background=glassBg(v.c);
  const isFav=favs().includes(app.id);
  b.innerHTML='<span class="glyph"></span>'+(isFav?'<span class="star">⭐</span>':"")+'<span><span class="name"></span><br><span class="sub"></span></span>';
- b.querySelector(".glyph").textContent=app.glyph||app.name.charAt(0).toUpperCase();
- b.querySelector(".name").textContent=app.name;
- b.querySelector(".sub").textContent=app.sub||"";
- b.addEventListener("click",()=>{setFocus(b);openApp(app)});
- b.addEventListener("contextmenu",e=>{e.preventDefault();toggleFav(app.id)});
- let pressT=null;
- b.addEventListener("pointerdown",()=>{pressT=setTimeout(()=>toggleFav(app.id),650)});
- ["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>clearTimeout(pressT)));
+ b.querySelector(".glyph").textContent=v.glyph||v.name.charAt(0).toUpperCase();
+ b.querySelector(".name").textContent=v.name;
+ b.querySelector(".sub").textContent=v.sub||"";
+ b.addEventListener("click",()=>{
+   if(b.closest("#editPreview"))return;
+   if(suppressClick){suppressClick=false;return}
+   if(typeof kb!=="undefined"&&kb.open)closeKeyboard(false);
+   setFocus(b);
+   if(editMode){selectEditTile(b);return}
+   openApp(app);
+ });
+ b.addEventListener("contextmenu",e=>{e.preventDefault();if(!editMode)openEditSheet(app)});
+ let pressT=null,startX=0,startY=0;
+ b.addEventListener("pointerdown",e=>{
+   startX=e.clientX;startY=e.clientY;
+   if(editMode){startDrag(b,e);return}
+   pressT=setTimeout(()=>{suppressClick=true;setTimeout(()=>suppressClick=false,450);enterEdit(b)},600);
+ });
+ b.addEventListener("pointermove",e=>{
+   if(pressT&&Math.hypot(e.clientX-startX,e.clientY-startY)>14){clearTimeout(pressT);pressT=null}
+   if(dragState&&dragState.tile===b)dragMove(e);
+ });
+ ["pointerup","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>{
+   if(pressT){clearTimeout(pressT);pressT=null}
+   if(dragState&&dragState.tile===b)endDrag();
+ }));
+ b.addEventListener("pointerleave",()=>{if(pressT){clearTimeout(pressT);pressT=null}});
  return b;
 }
 function toggleFav(id){
  let f=favs();const app=appById(id);
- if(f.includes(id)){f=f.filter(x=>x!==id);toast("Removed "+(app?app.name:id)+" from Favourites")}
- else{f.unshift(id);toast("⭐ Pinned "+(app?app.name:id)+" to Favourites")}
+ if(f.includes(id)){f=f.filter(x=>x!==id);toast("Removed "+(app?viewApp(app).name:id)+" from Favourites")}
+ else{f.unshift(id);toast("⭐ Pinned "+(app?viewApp(app).name:id)+" to Favourites")}
  setFavs(f);renderRows();renderAllApps();renderSearch($("searchInput").value);
 }
-function rowEl(title,sub,apps,cls){
- const sec=document.createElement("section");sec.className="row"+(cls?" "+cls:"");
+function rowEl(title,sub,apps,cls,rowId){
+ const sec=document.createElement("section");sec.className="row"+(cls?" "+cls:"");if(rowId)sec.dataset.rowId=rowId;
  const h=document.createElement("h2");h.textContent=title;
  if(sub){const s=document.createElement("small");s.textContent=sub;h.appendChild(s)}
  sec.appendChild(h);
@@ -297,24 +428,50 @@ function rowEl(title,sub,apps,cls){
  apps.forEach(a=>track.appendChild(a));
  sec.appendChild(track);return sec;
 }
+const ROW_DEFS=[
+ ["streaming","🎬 Streaming","sign in on each site"],
+ ["games","🎮 Games",""],
+ ["music","🎵 Music & Radio",""],
+ ["myapps","💜 My Apps","made by Sai"],
+ ["installed","🛍 Installed from Store","bought with Sai Coins"],
+ ["custom","➕ Added by Me",""]
+];
+function placedApps(){
+ const order=store.get("order",{});const claimed=new Set();const result={};
+ ROW_DEFS.forEach(([id])=>{
+  if(Array.isArray(order[id])){
+   const avail=new Set(APPS.concat(custom,installedApps()).map(a=>a.id));
+   result[id]=order[id].map(appById).filter(Boolean).filter(a=>avail.has(a.id)&&!isHidden(a)&&!claimed.has(a.id));
+   result[id].forEach(a=>claimed.add(a.id));
+  }
+ });
+ ROW_DEFS.forEach(([id])=>{
+  let base=id==="installed"?installedApps():id==="custom"?custom.slice():APPS.filter(a=>a.cat===id);
+  base=base.filter(a=>!isHidden(a));
+  if(result[id]){base.forEach(a=>{if(!claimed.has(a.id)){result[id].push(a);claimed.add(a.id)}})}
+  else{result[id]=base.filter(a=>!claimed.has(a.id));result[id].forEach(a=>claimed.add(a.id))}
+ });
+ return result;
+}
 function renderRows(){
  const wrap=$("rows");wrap.innerHTML="";
- const favApps=favs().map(appById).filter(Boolean).map(tile);
- wrap.appendChild(rowEl("⭐ Favourite Apps",profiles[profileIdx].name+"'s picks — press F to pin/unpin",favApps));
+ const favApps=favs().map(appById).filter(Boolean).filter(a=>!isHidden(a)).map(a=>tile(a,"favs"));
+ wrap.appendChild(rowEl("⭐ Favourite Apps",profiles[profileIdx].name+"'s picks — press F to pin/unpin, long-press to reorder",favApps,"","favs"));
  const cont=CONTINUE.map(item=>{
    const b=document.createElement("button");b.type="button";b.className="tile focusable";
-   b.style.background="linear-gradient(135deg,"+item.c[0]+","+item.c[1]+")";
+   b.style.background=glassBg(item.c);
    b.innerHTML='<span class="glyph"></span><span><span class="name"></span><br><span class="sub"></span><span class="bar"><i style="width:'+item.pct+'%"></i></span></span>';
    b.querySelector(".glyph").textContent=item.glyph;b.querySelector(".name").textContent=item.name;b.querySelector(".sub").textContent=item.sub;
    b.addEventListener("click",()=>{setFocus(b);toast("▶ Demo card — pick an app below to really watch")});
    return b;
  });
- wrap.appendChild(rowEl("▶ Continue Watching","demo cards",cont,"continue"));
- wrap.appendChild(rowEl("🎬 Streaming","sign in on each site",APPS.filter(a=>a.cat==="streaming").map(tile)));
- wrap.appendChild(rowEl("🎮 Games","",APPS.filter(a=>a.cat==="games").map(tile)));
- wrap.appendChild(rowEl("🎵 Music & Radio","",APPS.filter(a=>a.cat==="music").map(tile)));
- wrap.appendChild(rowEl("💜 My Apps","made by Sai",APPS.filter(a=>a.cat==="myapps").map(tile)));
- if(custom.length)wrap.appendChild(rowEl("➕ Added by Me","",custom.map(tile)));
+ wrap.appendChild(rowEl("▶ Continue Watching","demo cards",cont,"continue","continue"));
+ const placed=placedApps();
+ ROW_DEFS.forEach(([id,title,sub])=>{
+  const apps=placed[id]||[];
+  if((id==="installed"||id==="custom")&&!apps.length)return;
+  wrap.appendChild(rowEl(title,sub,apps.map(a=>tile(a,id)),"",id));
+ });
 }
 function renderAllApps(){
  const g=$("allApps");g.innerHTML="";allApps().forEach(a=>g.appendChild(tile(a)));
@@ -344,6 +501,8 @@ $("heroNext").addEventListener("click",()=>{showHero(heroIdx+1);heroAuto()});
 let focused=null;
 function visible(el){const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&el.offsetParent!==null}
 function focusables(){
+ const kbp=$("kbPanel");
+ if(kbp&&kbp.classList.contains("open"))return Array.from(kbp.querySelectorAll(".focusable")).filter(visible);
  const open=document.querySelector(".overlay.open");
  const root=open||document;
  return Array.from(root.querySelectorAll(".focusable")).filter(visible);
@@ -564,6 +723,358 @@ setInterval(()=>{
  if(pressed.some(Boolean))wake();
  padPrev=pressed;
 },90);
+
+
+/* ===== Sai Coins + Store ===== */
+const STORE_APPS=[
+{id:"store-khan",name:"Khan Academy",sub:"Learn",glyph:"🎓",cat:"store",storeCat:"Learn",url:"https://www.khanacademy.org/",c:["#14bf96","#0a5c4a"],price:0,rating:5,size:"42 MB"},
+{id:"store-duolingo",name:"Duolingo",sub:"Learn",glyph:"🦉",cat:"store",storeCat:"Learn",url:"https://www.duolingo.com/",c:["#58cc02","#2f6b00"],price:100,rating:5,size:"68 MB"},
+{id:"store-codeorg",name:"Code.org",sub:"Learn",glyph:"💻",cat:"store",storeCat:"Learn",url:"https://code.org/",c:["#7c3aed","#312e81"],price:80,rating:5,size:"25 MB"},
+{id:"store-typing",name:"TypingClub",sub:"Learn",glyph:"⌨️",cat:"store",storeCat:"Learn",url:"https://www.typingclub.com/",c:["#0ea5e9","#1e3a8a"],price:60,rating:4,size:"18 MB"},
+{id:"store-wiki",name:"Wikipedia",sub:"Explore",glyph:"📚",cat:"store",storeCat:"Explore",url:"https://en.wikipedia.org/",c:["#e5e7eb","#6b7280"],price:0,rating:5,size:"30 MB"},
+{id:"store-nasa",name:"NASA",sub:"Explore",glyph:"🚀",cat:"store",storeCat:"Explore",url:"https://www.nasa.gov/",c:["#1d4ed8","#dc2626"],price:120,rating:5,size:"55 MB"},
+{id:"store-natgeo",name:"Nat Geo Kids",sub:"Explore",glyph:"🦁",cat:"store",storeCat:"Explore",url:"https://kids.nationalgeographic.com/",c:["#facc15","#b45309"],price:90,rating:4,size:"47 MB"},
+{id:"store-maps",name:"Google Maps",sub:"Explore",glyph:"🗺️",cat:"store",storeCat:"Explore",url:"https://maps.google.com/",c:["#22c55e","#2563eb"],price:70,rating:5,size:"61 MB"},
+{id:"store-weather",name:"Weather",sub:"Explore",glyph:"🌦️",cat:"store",storeCat:"Explore",url:"https://www.bbc.com/weather",c:["#38bdf8","#1e40af"],price:50,rating:4,size:"15 MB"},
+{id:"store-coolmath",name:"Cool Math Games",sub:"Games",glyph:"🧮",cat:"store",storeCat:"Games",url:"https://www.coolmathgames.com/",c:["#f97316","#7c2d12"],price:110,rating:4,size:"39 MB"},
+{id:"store-pbskids",name:"PBS Kids",sub:"Games",glyph:"🧸",cat:"store",storeCat:"Games",url:"https://pbskids.org/",c:["#06b6d4","#155e75"],price:0,rating:5,size:"44 MB"},
+{id:"store-chess",name:"Chess.com",sub:"Games",glyph:"♟️",cat:"store",storeCat:"Games",url:"https://www.chess.com/",c:["#65a30d","#1a2e05"],price:130,rating:5,size:"52 MB"},
+{id:"store-geoguessr",name:"GeoGuessr",sub:"Games",glyph:"🌍",cat:"store",storeCat:"Games",url:"https://www.geoguessr.com/",c:["#10b981","#064e3b"],price:200,rating:4,size:"73 MB"},
+{id:"store-soundcloud",name:"SoundCloud",sub:"Music",glyph:"☁️",cat:"store",storeCat:"Music",url:"https://soundcloud.com/",c:["#ff5500","#7c2d12"],price:90,rating:4,size:"58 MB"},
+{id:"store-twitch",name:"Twitch",sub:"Watch",glyph:"🎥",cat:"store",storeCat:"Watch",url:"https://www.twitch.tv/",c:["#9146ff","#3b0764"],price:150,rating:4,size:"66 MB"},
+{id:"store-draw",name:"Sketchpad",sub:"Create",glyph:"🎨",cat:"store",storeCat:"Create",url:"https://sketch.io/sketchpad/",c:["#ec4899","#831843"],price:60,rating:4,size:"21 MB"},
+{id:"store-canva",name:"Canva",sub:"Create",glyph:"✏️",cat:"store",storeCat:"Create",url:"https://www.canva.com/",c:["#06b6d4","#7c3aed"],price:180,rating:5,size:"84 MB"},
+{id:"store-robloxstudio",name:"Roblox Create",sub:"Create",glyph:"🧱",cat:"store",storeCat:"Create",url:"https://create.roblox.com/",c:["#374151","#030712"],price:250,rating:5,size:"96 MB"}
+];
+let coins=store.get("coins",500);
+let installed=store.get("installed",[]);
+let iconOverrides=store.get("iconOverrides",{});
+function installedApps(){return STORE_APPS.filter(a=>installed.includes(a.id))}
+function viewApp(app){const o=iconOverrides[app.id]||{};return Object.assign({},app,o,{c:o.c||app.c})}
+function isHidden(app){return !!(iconOverrides[app.id]&&iconOverrides[app.id].hidden)}
+function setOverride(id,patch){
+ iconOverrides[id]=Object.assign({},iconOverrides[id]||{},patch);
+ Object.keys(iconOverrides[id]).forEach(k=>{if(iconOverrides[id][k]===undefined)delete iconOverrides[id][k]});
+ if(!Object.keys(iconOverrides[id]).length)delete iconOverrides[id];
+ store.set("iconOverrides",iconOverrides);
+}
+function updateCoins(){$("coinCount").textContent=coins;$("storeCoins").textContent=coins}
+function addCoins(n,why){coins+=n;store.set("coins",coins);updateCoins();if(why)toast(why)}
+function earnCoins(){
+ const today=new Date().toDateString();let earn=store.get("earn",{date:"",count:0});
+ if(earn.date!==today)earn={date:today,count:0};
+ if(earn.count<10){earn.count++;store.set("earn",earn);addCoins(5);return true}
+ return false;
+}
+let storeCat="All";
+function stars(n){return "★★★★★".slice(0,n)+"☆☆☆☆☆".slice(0,5-n)}
+function renderStore(){
+ updateCoins();
+ const cats=["All"].concat(Array.from(new Set(STORE_APPS.map(a=>a.storeCat))));
+ const cc=$("storeCats");cc.innerHTML="";
+ cats.forEach(cat=>{
+  const b=document.createElement("button");b.type="button";b.className="choice focusable"+(storeCat===cat?" sel":"");b.textContent=cat;
+  b.addEventListener("click",()=>{storeCat=cat;renderStore()});cc.appendChild(b);
+ });
+ const q=($("storeSearch").value||"").trim().toLowerCase();
+ const grid=$("storeGrid");grid.innerHTML="";
+ const hits=STORE_APPS.filter(a=>(storeCat==="All"||a.storeCat===storeCat)&&(!q||a.name.toLowerCase().includes(q)||a.storeCat.toLowerCase().includes(q)));
+ if(!hits.length){grid.innerHTML='<p class="empty">No store apps match. Try another search.</p>';return}
+ hits.forEach(app=>{
+  const v=viewApp(app),owned=installed.includes(app.id);
+  const card=document.createElement("div");card.className="storecard";
+  const icon=document.createElement("div");icon.className="sicon";icon.style.background=glassBg(v.c);icon.textContent=v.glyph;
+  const h=document.createElement("h3");h.textContent=v.name;
+  const meta=document.createElement("div");meta.className="meta";
+  meta.innerHTML='<span class="stars">'+stars(app.rating)+'</span><br>'+app.storeCat+' · '+app.size+'<br>'+(app.price===0?"FREE":"🪙 "+app.price+" Sai Coins");
+  const btns=document.createElement("div");btns.className="storebtns";
+  const main=document.createElement("button");main.type="button";main.className="buybtn focusable"+(owned?" owned":"");
+  main.textContent=owned?"▶ Open":(app.price===0?"Get — FREE":"Buy · 🪙 "+app.price);
+  main.addEventListener("click",()=>{
+   if(owned){openApp(app);return}
+   if(coins<app.price){toast("🪙 Not enough Sai Coins — grab the daily bonus or open apps to earn more!");return}
+   coins-=app.price;store.set("coins",coins);installed.push(app.id);store.set("installed",installed);
+   updateCoins();renderRows();renderAllApps();renderStore();
+   toast("🎉 "+v.name+" installed! Find it in “Installed from Store”");const nb=$("storeGrid").querySelector(".buybtn.owned");if(nb)setFocus(nb);
+  });
+  btns.appendChild(main);
+  if(owned){
+   const un=document.createElement("button");un.type="button";un.className="buybtn small focusable";un.textContent="Uninstall"+(app.price?" · refund 🪙 "+Math.floor(app.price/2):"");
+   un.addEventListener("click",()=>uninstallStoreApp(app));
+   btns.appendChild(un);
+  }
+  card.append(icon,h,meta,btns);grid.appendChild(card);
+ });
+ const today=new Date().toDateString();
+ const got=store.get("lastBonus","")===today;
+ $("dailyBonus").textContent=got?"🎁 Daily bonus claimed ✓":"🎁 Daily bonus +100";
+ $("dailyBonus").style.opacity=got?.55:1;
+}
+function uninstallStoreApp(app){
+ installed=installed.filter(id=>id!==app.id);store.set("installed",installed);
+ setFavs(favs().filter(id=>id!==app.id));
+ const refund=Math.floor((app.price||0)/2);
+ if(refund)addCoins(refund,"🗑 "+viewApp(app).name+" uninstalled · refund 🪙 "+refund);
+ else toast("🗑 "+viewApp(app).name+" uninstalled");
+ renderRows();renderAllApps();renderStore();
+ const nb=$("storeGrid").querySelector(".buybtn");if(nb&&$("storeOverlay").classList.contains("open"))setFocus(nb);
+}
+function openStore(){renderStore();openOverlay("storeOverlay")}
+$("navStore").addEventListener("click",openStore);
+$("coinPill").addEventListener("click",openStore);
+$("dailyBonus").addEventListener("click",()=>{
+ const today=new Date().toDateString();
+ if(store.get("lastBonus","")===today){toast("🎁 Already claimed today — come back tomorrow!");return}
+ store.set("lastBonus",today);addCoins(100,"🎁 Daily bonus! +100 Sai Coins ("+coins+" total)");renderStore();
+});
+$("storeSearch").addEventListener("input",renderStore);
+
+/* ===== Edit app (icon / colour / name) ===== */
+const GLYPHS=["▶","🎬","🎮","🕹️","🐱","♞","⛏️","♫","📻","🎹","🥁","✉️","📷","🟢","🚗","⭐","🚀","🦖","🤖","🦗","🍕","⚽","🏎️","🎨","📚","🧮","🌍","🔥","💎","👑","🦁","🐙","🍄","⚡","🌈","🪐"];
+const EDIT_COLORS=COLORS.concat([["#a855f7","#000000"],["#facc15","#ea580c"],["#06b6d4","#312e81"],["#ec4899","#581c87"],["#e5e7eb","#374151"],["#14532d","#eab308"]]);
+let editAppId=null;
+function refreshAfterEdit(){
+ renderRows();renderAllApps();renderSearch($("searchInput").value);
+ if($("storeOverlay").classList.contains("open"))renderStore();
+}
+function renderEditPreview(){
+ const app=appById(editAppId);if(!app)return;
+ const prev=$("editPreview");prev.innerHTML="";const t=tile(app);t.classList.remove("focusable");prev.appendChild(t);
+ $("editName").value=viewApp(app).name;
+ const gp=$("glyphPick");gp.innerHTML="";
+ GLYPHS.forEach(g=>{
+  const b=document.createElement("button");b.type="button";b.className="glyphbtn focusable"+(viewApp(app).glyph===g?" sel":"");b.textContent=g;
+  b.addEventListener("click",()=>{setOverride(app.id,{glyph:g});refreshAfterEdit();renderEditPreview();const nb=Array.from($("glyphPick").children).find(x=>x.textContent===g);if(nb)setFocus(nb);toast("🎨 Icon changed to "+g)});
+  gp.appendChild(b);
+ });
+ renderSwatches($("editColors"),EDIT_COLORS.findIndex(c=>JSON.stringify(c)===JSON.stringify(viewApp(app).c)),i=>{
+  setOverride(app.id,{c:EDIT_COLORS[i]});refreshAfterEdit();renderEditPreview();
+  const nb=$("editColors").children[i];if(nb)setFocus(nb);toast("🎨 Tile colour changed");
+ });
+ $("editPin").textContent=favs().includes(app.id)?"⭐ Unpin favourite":"⭐ Pin favourite";
+ const removable=app.cat==="custom"||app.cat==="store";
+ $("editRemove").style.display=removable?"":"none";
+ $("editRemove").textContent=app.cat==="store"?"🗑 Uninstall app":"🗑 Remove app";
+}
+function openEditSheet(app){
+ if(!app)return;editAppId=app.id;renderEditPreview();openOverlay("editOverlay");
+}
+$("editRename").addEventListener("click",()=>{
+ const name=$("editName").value.trim();if(!name||!editAppId)return;
+ setOverride(editAppId,{name:name});refreshAfterEdit();renderEditPreview();toast("✏️ Renamed to "+name);
+});
+$("editPin").addEventListener("click",()=>{if(editAppId){toggleFav(editAppId);renderEditPreview()}});
+$("editReset").addEventListener("click",()=>{
+ if(!editAppId)return;delete iconOverrides[editAppId];store.set("iconOverrides",iconOverrides);
+ refreshAfterEdit();renderEditPreview();toast("↺ Icon reset to original");
+});
+$("editRemove").addEventListener("click",()=>{
+ const app=appById(editAppId);if(!app)return;
+ if(app.cat==="store")uninstallStoreApp(app);
+ else if(app.cat==="custom"){
+  custom=custom.filter(a=>a.id!==app.id);store.set("custom",custom);
+  setFavs(favs().filter(id=>id!==app.id));refreshAfterEdit();toast("🗑 Removed "+viewApp(app).name);
+ }
+ closeOverlays();
+});
+$("editMove").addEventListener("click",()=>{
+ const id=editAppId;closeOverlays();
+ const t=document.querySelector('#rows .tile[data-app-id="'+id+'"]');
+ if(t){t.scrollIntoView({block:"center",behavior:"smooth"});setTimeout(()=>enterEdit(t),250)}
+});
+
+/* ===== Reorder mode (long-press / E / hold Enter / drag) ===== */
+let editMode=false,editTile=null,dragState=null;
+function selectEditTile(b){
+ if(editTile)editTile.classList.remove("selected");
+ editTile=b;b.classList.add("selected");setFocus(b);
+}
+function enterEdit(b){
+ if(!b||!b.dataset.appId)return;
+ editMode=true;document.body.classList.add("editing");$("editBar").classList.add("open");
+ selectEditTile(b);
+ b.scrollIntoView({block:"center",inline:"nearest",behavior:"smooth"});
+ toast("↔ Moving "+(b.querySelector(".name")||{}).textContent+" — arrows or drag, Enter when done");
+}
+function persistOrderFromDOM(){
+ const order=store.get("order",{});
+ document.querySelectorAll("#rows .row[data-row-id]").forEach(row=>{
+  const id=row.dataset.rowId;if(id==="continue")return;
+  const ids=Array.from(row.querySelectorAll(".tile[data-app-id]")).map(t=>t.dataset.appId);
+  if(id==="favs")setFavs(ids);else order[id]=ids;
+ });
+ store.set("order",order);
+}
+function exitEdit(save){
+ const id=editTile&&editTile.dataset.appId;
+ editMode=false;document.body.classList.remove("editing");$("editBar").classList.remove("open");
+ if(editTile)editTile.classList.remove("selected");editTile=null;dragState=null;
+ if(save){persistOrderFromDOM();renderRows();toast("✅ New order saved")}
+ else{renderRows();toast("↩ Order unchanged")}
+ if(id){const t=document.querySelector('#rows .tile[data-app-id="'+id+'"]');if(t)setFocus(t)}
+}
+function moveSelected(dir){
+ if(!editTile)return;
+ const track=editTile.parentElement;
+ const tiles=Array.from(track.querySelectorAll(".tile[data-app-id]"));
+ const idx=tiles.indexOf(editTile);
+ if(dir==="left"||dir==="right"){
+  const swap=tiles[idx+(dir==="left"?-1:1)];if(!swap)return;
+  if(dir==="left")track.insertBefore(editTile,swap);else track.insertBefore(swap,editTile);
+ }else{
+  const row=editTile.closest(".row");const rows=Array.from(document.querySelectorAll("#rows .row[data-row-id]"));
+  const target=rows[rows.indexOf(row)+(dir==="up"?-1:1)];
+  if(!target)return;
+  const fromId=row.dataset.rowId,toId=target.dataset.rowId;
+  if(fromId==="favs"||toId==="favs"||toId==="continue"||fromId==="continue"){
+   toast("⭐ Favourites only move left/right — unpin with F to move rows");return;
+  }
+  const tTrack=target.querySelector(".track");
+  const tTiles=Array.from(tTrack.querySelectorAll(".tile[data-app-id]"));
+  const empty=tTrack.querySelector(".empty");if(empty)empty.remove();
+  if(idx>=tTiles.length)tTrack.appendChild(editTile);else tTrack.insertBefore(editTile,tTiles[idx]);
+  editTile.dataset.rowId=toId;
+ }
+ editTile.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"});
+ setFocus(editTile);
+}
+function startDrag(b,e){
+ selectEditTile(b);
+ dragState={tile:b,moved:false};
+ try{b.setPointerCapture(e.pointerId)}catch(err){}
+}
+function dragMove(e){
+ if(!dragState)return;
+ const el=document.elementFromPoint(e.clientX,e.clientY);
+ const over=el&&el.closest?el.closest(".tile[data-app-id]"):null;
+ if(!over||over===dragState.tile)return;
+ const fromRow=dragState.tile.closest(".row"),toRow=over.closest(".row");
+ if(!fromRow||!toRow)return;
+ if(fromRow.dataset.rowId==="favs"||toRow.dataset.rowId==="favs"){
+  if(fromRow!==toRow)return;
+ }
+ const r=over.getBoundingClientRect();
+ const after=e.clientX>r.left+r.width/2;
+ over.parentElement.insertBefore(dragState.tile,after?over.nextSibling:over);
+ dragState.tile.dataset.rowId=toRow.dataset.rowId;
+ dragState.moved=true;suppressClick=true;
+}
+function endDrag(){dragState=null;setTimeout(()=>suppressClick=false,450)}
+$("editDone").addEventListener("click",()=>exitEdit(true));
+$("editCancel").addEventListener("click",()=>exitEdit(false));
+$("editIconBtn").addEventListener("click",()=>{
+ const app=editTile&&appById(editTile.dataset.appId);
+ exitEdit(true);if(app)openEditSheet(app);
+});
+
+/* ===== Custom on-screen keyboard ===== */
+const kb={open:false,target:null,shift:false,sym:false,onDone:null,label:""};
+function kbRows(){
+ if(kb.sym)return [["1","2","3","4","5","6","7","8","9","0"],["@","#","$","%","&","-","+","(",")","/"],[".",",","?","!","'",":",";","_","=","*"]];
+ const rows=[["1","2","3","4","5","6","7","8","9","0"],["q","w","e","r","t","y","u","i","o","p"],["a","s","d","f","g","h","j","k","l"],["z","x","c","v","b","n","m"]];
+ return kb.shift?rows.map(r=>r.map(k=>/[a-z]/.test(k)?k.toUpperCase():k)):rows;
+}
+function kbSetValue(v){
+ if(!kb.target)return;kb.target.value=v;
+ kb.target.dispatchEvent(new Event("input",{bubbles:true}));
+ $("kbText").textContent=v||" ";
+}
+function renderKeys(){
+ const wrap=$("kbKeys");wrap.innerHTML="";
+ kbRows().forEach(row=>{
+  const r=document.createElement("div");r.className="kbrow";
+  row.forEach(k=>{
+   const b=document.createElement("button");b.type="button";b.className="key focusable";b.textContent=k;b.dataset.key=k;
+   b.addEventListener("click",()=>kbSetValue((kb.target?kb.target.value:"")+k));
+   r.appendChild(b);
+  });
+  wrap.appendChild(r);
+ });
+ const bottom=document.createElement("div");bottom.className="kbrow";
+ const specials=[
+  {label:kb.sym?"ABC":"?123",cls:"med",act:()=>{kb.sym=!kb.sym;renderKeys();focusKey(kb.sym?"ABC":"?123")}},
+  {label:kb.shift?"⬆ CAPS":"⇧ Shift",cls:"med"+(kb.shift?" on":""),act:()=>{kb.shift=!kb.shift;renderKeys();focusKey(kb.shift?"⬆ CAPS":"⇧ Shift")}},
+  {label:"Space",cls:"wide",act:()=>kbSetValue((kb.target?kb.target.value:"")+" ")},
+  {label:"⌫",cls:"med",act:()=>kbSetValue((kb.target?kb.target.value:"").slice(0,-1))},
+  {label:"Clear",cls:"med",act:()=>kbSetValue("")},
+  {label:"Done ✓",cls:"med done",act:()=>closeKeyboard(true)}
+ ];
+ specials.forEach(sp=>{
+  const b=document.createElement("button");b.type="button";b.className="key focusable "+sp.cls;b.textContent=sp.label;b.dataset.key=sp.label;
+  b.addEventListener("click",sp.act);bottom.appendChild(b);
+ });
+ wrap.appendChild(bottom);
+}
+function focusKey(label){
+ const b=Array.from($("kbKeys").querySelectorAll(".key")).find(x=>x.dataset.key===label);
+ if(b)setFocus(b);
+}
+function openKeyboard(input,label,onDone){
+ kb.open=true;kb.target=input;kb.onDone=onDone||null;kb.label=label||"Keyboard";
+ $("kbLabel").textContent=kb.label+" — arrows move, Enter presses a key, Esc closes";
+ $("kbText").textContent=input.value||" ";
+ renderKeys();$("kbPanel").classList.add("open");
+ const first=$("kbKeys").querySelector('.key[data-key="q"], .key[data-key="Q"], .key');
+ if(first)setFocus(first);
+}
+function closeKeyboard(done){
+ kb.open=false;$("kbPanel").classList.remove("open");
+ if(kb.target)kb.target.blur();
+ const cb=kb.onDone;kb.onDone=null;
+ if(done&&cb){cb();return}
+
+}
+[["searchInput","Search apps",()=>{const t=$("searchResults").querySelector(".tile");if(t)setFocus(t)}],
+ ["storeSearch","Search the Store",()=>{const t=$("storeGrid").querySelector(".buybtn");if(t)setFocus(t)}],
+ ["addName","App name",()=>openKeyboard($("addUrl"),"Website link",()=>setFocus($("addSave")))],
+ ["addUrl","Website link",()=>setFocus($("addSave"))],
+ ["profileName","Profile name",()=>setFocus($("profileSave"))],
+ ["editName","App name",()=>setFocus($("editRename"))]
+].forEach(([id,label,onDone])=>{
+ $(id).addEventListener("click",()=>openKeyboard($(id),label,onDone));
+});
+$("btnSearch").addEventListener("click",()=>setTimeout(()=>openKeyboard($("searchInput"),"Search apps",()=>{const t=$("searchResults").querySelector(".tile");if(t)setFocus(t)}),60));
+
+/* Capture-phase keys: keyboard panel, reorder mode, E / hold-Enter */
+let holdEnterT=null,holdEnterFired=false;
+document.addEventListener("keydown",e=>{
+ if($("screensaver").classList.contains("open"))return;
+ const typing=/INPUT|TEXTAREA/.test(document.activeElement&&document.activeElement.tagName||"");
+ if(kb.open){
+  const dirs={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down"};
+  if(dirs[e.key]){e.preventDefault();e.stopPropagation();moveFocus(dirs[e.key]);return}
+  if(e.key==="Enter"){e.preventDefault();e.stopPropagation();if(focused)focused.click();return}
+  if(e.key==="Escape"){e.preventDefault();e.stopPropagation();closeKeyboard(false);return}
+  if(e.key==="Backspace"){e.preventDefault();e.stopPropagation();kbSetValue((kb.target?kb.target.value:"").slice(0,-1));return}
+  if(e.key.length===1&&!e.ctrlKey&&!e.metaKey){e.preventDefault();e.stopPropagation();kbSetValue((kb.target?kb.target.value:"")+e.key);return}
+  return;
+ }
+ if(editMode){
+  const dirs={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down"};
+  if(dirs[e.key]){e.preventDefault();e.stopPropagation();moveSelected(dirs[e.key]);return}
+  if(e.key==="Enter"){e.preventDefault();e.stopPropagation();exitEdit(true);return}
+  if(e.key==="Escape"){e.preventDefault();e.stopPropagation();exitEdit(false);return}
+  if(e.key==="i"||e.key==="I"){e.preventDefault();e.stopPropagation();$("editIconBtn").click();return}
+  return;
+ }
+ if(typing||document.querySelector(".overlay.open"))return;
+ if((e.key==="e"||e.key==="E")&&focused&&focused.dataset.appId){
+  e.preventDefault();e.stopPropagation();enterEdit(focused);return;
+ }
+ if(e.key==="Enter"&&focused&&focused.dataset.appId&&!e.repeat){
+  e.preventDefault();e.stopPropagation();holdEnterFired=false;
+  const target=focused;
+  holdEnterT=setTimeout(()=>{holdEnterFired=true;enterEdit(target)},600);
+ }
+},true);
+document.addEventListener("keyup",e=>{
+ if(e.key!=="Enter"||!holdEnterT)return;
+ clearTimeout(holdEnterT);holdEnterT=null;
+ if(!holdEnterFired&&focused&&focused.dataset.appId&&!editMode&&!kb.open){
+  e.preventDefault();focused.click();
+ }
+},true);
+updateCoins();
 
 /* Init */
 applySettings();renderProfiles();renderRows();renderAllApps();renderSearch("");
