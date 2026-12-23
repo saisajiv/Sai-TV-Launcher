@@ -26,3 +26,21 @@ Everything saves in the browser on this device only.
 - **Long-press to change order** — hold a tile (mouse/touch), hold **Enter**, or press **E**: tiles jiggle, arrows move the selected app left/right and between rows, or drag it. **Enter/Done** saves the order, **Esc** cancels. Favourites move left/right only.
 
 Coins, installed apps, icon changes and row order save in the browser on this device only (`saiTV.coins`, `saiTV.installed`, `saiTV.iconOverrides`, `saiTV.order`).
+
+## Liquid Glass v3 + Google TV 16-style update
+- **More liquid, more transparent** — tiles/panels are now much clearer glass: stronger blur + saturation + brightness, refraction-style edge highlights, specular streaks, aurora colours showing through, and a shine sweep across the focused tile. Labels sit on dark glass chips so text stays readable.
+- **Icon themes** — 🌈 Colorful, ⚫ Dark, ⚪ Light, 💎 Clear. Pick in Settings or Quick Settings (**Q**); applies to all tiles, Store icons and profile avatars, saved as `saiTV.iconTheme`. Per-app icon/colour overrides still work (colour shows in Colorful; glyph/name changes show in every theme).
+- **No instruction bar** — the bottom hint pill is gone. **Top bar no longer sticks** — it sits at the top and scrolls away; arrowing up to it scrolls back.
+- **First-time tutorial** — 6-step glass tour on first visit (remote keys, reorder/icon edit, Store coins, voice/search, themes). Next/Back/Skip, dots, D-pad friendly; never shows again after finish/skip. Replay in Settings or Quick Settings.
+- **Voice search** 🎤 — Web Speech API where available (Chrome/Edge): say "open YouTube", "search chess", "open store", "quick settings", "ambient". Falls back to the glass keyboard. Key **V**.
+- **📺 Live TV row** — YouTube Live, Pluto TV, Tubi, Plex Live, Samsung TV Plus, PBS Kids Live (each opens that site; availability varies by country). Live tab in the top bar jumps to the row.
+- **✨ For You** recommendations from your favourites/recent categories, **🔖 Watchlist** (press **W** on any app, or Edit → Watchlist), and **Continue Watching** now tracks your recently opened apps (demo cards only until you open something).
+- **🧒 Kids mode** — kid-safe apps only, bigger tiles, no PIN. **▦ App-only mode** — simple grid only.
+- **⚡ Quick Settings (Q)** — Wi-Fi/Bluetooth display toggles (visual only, labelled), brightness dimming slider, launcher volume slider (doesn't change TV volume), Ambient mode, screensaver, fullscreen, tutorial, Kids/Energy toggles, icon themes. Arrow keys adjust sliders when focused.
+- **🌅 Ambient Mode** — photo-frame gradient scenes cycling with big clock, date and tip cards (no fake weather). Any key/tap exits.
+- **🏠 Smart Home** — links to SaiCams/Home Hub/RadioWave plus clearly-labelled demo switches (local only).
+- **🔔 Notifications** — locally generated (daily bonus, store picks, tutorial, watchlist), bell dot in top bar, clear-all for the day.
+- **📡 Cast help** — honest steps for Chrome Cast tab, TV browser bookmark, and iPhone Screen Mirroring (a web page can't cast itself).
+- **Accessibility & energy** — larger text, reduce motion, high-contrast yellow focus ring, energy saver (dims + stops aurora).
+
+New keys: **Q** quick settings · **W** watchlist · **V** voice. New storage: `saiTV.tutorialDone`, `saiTV.watchlist`, `saiTV.recent`, `saiTV.smartDemo`, `saiTV.notifCleared`, extra fields in `saiTV.settings`.

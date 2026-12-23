@@ -30,7 +30,7 @@ body[data-theme="purpleblack"]{background:radial-gradient(900px 540px at 50% -15
 body.compact{--tile-w:158px;--tile-h:92px}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:18px;padding:18px clamp(18px,4vw,54px);background:linear-gradient(180deg,rgba(0,0,0,.42),transparent);backdrop-filter:blur(6px)}
+.topbar{position:relative;z-index:30;display:flex;align-items:center;gap:18px;padding:18px clamp(18px,4vw,54px);background:linear-gradient(180deg,rgba(0,0,0,.42),transparent);backdrop-filter:blur(6px)}
 .logo{font-size:clamp(24px,3vw,36px);font-weight:900;letter-spacing:-.5px;display:flex;align-items:center;gap:10px}
 .logo .play{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:19px;box-shadow:0 8px 26px rgba(139,92,246,.55)}
 .logo span{color:var(--accent2)}
@@ -118,7 +118,7 @@ main{padding:6px clamp(18px,4vw,54px) 90px}
 body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(42% 34% at 18% 22%,rgba(34,211,238,.34),transparent 70%),radial-gradient(40% 36% at 84% 16%,rgba(236,72,153,.30),transparent 70%),radial-gradient(48% 42% at 55% 88%,rgba(139,92,246,.38),transparent 72%);filter:blur(30px) saturate(1.5);animation:auroraDrift 26s ease-in-out infinite alternate}
 @keyframes auroraDrift{from{transform:translate(-2%,-1%) scale(1)}to{transform:translate(2%,2%) scale(1.08)}}
 .glass,.topbar,.sheet,.tile,.hero-in,.hint,.iconbtn,.navbtn,.choice,.profile,.searchbox,.field input,.bigbtn.ghost,.coinpill,#kbPanel,.key,.storecard,#editBar,.avatar{backdrop-filter:blur(20px) saturate(1.7);-webkit-backdrop-filter:blur(20px) saturate(1.7);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 16px 40px rgba(0,0,0,.35)}
-.topbar{margin:14px clamp(12px,3vw,40px) 4px;border-radius:26px;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05));position:sticky;top:12px}
+.topbar{margin:14px clamp(12px,3vw,40px) 4px;border-radius:26px;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05));position:relative}
 main{padding-top:14px}
 .tile{background:rgba(255,255,255,.10)}
 .tile::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,.04) 42%,transparent 65%);pointer-events:none;z-index:1}
@@ -174,6 +174,55 @@ body.editing .tile.selected{animation:none;outline:4px solid #facc15;outline-off
 #editBar button{padding:10px 18px;border-radius:999px;font-weight:900;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35)}
 #editBar .doneb{background:#facc15;color:#231300}
 body.editing .hint{display:none}
+
+/* ===== Liquid Glass v3: extra transparent + icon themes + GTV16 features ===== */
+.hint{display:none!important}
+.topbar{position:relative!important;top:auto!important;z-index:5;background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.03))!important;backdrop-filter:blur(28px) saturate(2) brightness(1.12);-webkit-backdrop-filter:blur(28px) saturate(2) brightness(1.12)}
+.glass,.sheet,.tile,.hero-in,.iconbtn,.navbtn,.choice,.profile,.searchbox,.field input,.bigbtn.ghost,.coinpill,#kbPanel,.key,.storecard,#editBar,.avatar,.glyphbtn{backdrop-filter:blur(30px) saturate(2.1) brightness(1.14);-webkit-backdrop-filter:blur(30px) saturate(2.1) brightness(1.14);border:1px solid rgba(255,255,255,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 1px 0 0 rgba(255,255,255,.22),inset -1px 0 0 rgba(255,255,255,.10),inset 0 -14px 28px rgba(255,255,255,.06),0 18px 44px rgba(0,0,0,.30)}
+.sheet{background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(20,18,48,.34))!important}
+.overlay{background:rgba(4,5,18,.30);backdrop-filter:blur(26px) saturate(1.9) brightness(1.08);-webkit-backdrop-filter:blur(26px) saturate(1.9) brightness(1.08)}
+.tile{overflow:hidden}
+.tile::before{background:linear-gradient(155deg,rgba(255,255,255,.48),rgba(255,255,255,.10) 34%,transparent 58%),radial-gradient(120px 60px at 18% 0%,rgba(255,255,255,.55),transparent 70%)}
+.tile::after{background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 48%,transparent 62%);transform:translateX(-130%);transition:transform .65s ease}
+.tile.focused::after{transform:translateX(130%)}
+.tile .name,.tile .sub,.tile .glyph{text-shadow:0 2px 10px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.8)}
+.tile .name{display:inline-block;background:rgba(0,0,0,.28);padding:2px 9px;border-radius:999px;backdrop-filter:blur(8px)}
+.hero-in{background:linear-gradient(145deg,rgba(255,255,255,.20),rgba(255,255,255,.04))!important}
+.hero h1,.hero p{text-shadow:0 3px 18px rgba(0,0,0,.65)}
+.iconbtn,.navbtn,.choice,.profile,.key,.glyphbtn{background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.04))!important}
+.storecard{background:linear-gradient(150deg,rgba(255,255,255,.20),rgba(255,255,255,.04))!important}
+#kbPanel{background:linear-gradient(155deg,rgba(255,255,255,.20),rgba(18,16,48,.38))!important}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(10px 10px at 12% 28%,rgba(255,255,255,.5),transparent 70%),radial-gradient(7px 7px at 82% 22%,rgba(255,255,255,.45),transparent 70%),radial-gradient(13px 13px at 68% 78%,rgba(255,255,255,.35),transparent 70%),radial-gradient(6px 6px at 30% 84%,rgba(255,255,255,.4),transparent 70%);opacity:.55}
+/* Icon themes */
+body[data-icons="dark"] .tile,body[data-icons="dark"] .storecard .sicon{background:linear-gradient(150deg,rgba(10,10,16,.72),rgba(30,27,48,.42))!important;color:#fff}
+body[data-icons="dark"] .avatar{background:linear-gradient(145deg,rgba(0,0,0,.8),rgba(60,50,90,.55))!important;color:#fff}
+body[data-icons="light"] .tile,body[data-icons="light"] .storecard .sicon{background:linear-gradient(150deg,rgba(255,255,255,.82),rgba(235,240,255,.52))!important;color:#14142a}
+body[data-icons="light"] .tile .name{background:rgba(255,255,255,.55);text-shadow:none}
+body[data-icons="light"] .tile .sub{color:rgba(20,20,42,.78);text-shadow:none}
+body[data-icons="light"] .tile .glyph{text-shadow:0 2px 8px rgba(255,255,255,.8)}
+body[data-icons="light"] .avatar{background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(220,228,255,.65))!important;color:#14142a}
+body[data-icons="clear"] .tile,body[data-icons="clear"] .storecard .sicon{background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.02))!important;border:1.5px solid rgba(255,255,255,.65);color:#fff}
+body[data-icons="clear"] .avatar{background:rgba(255,255,255,.10)!important;border:1.5px solid rgba(255,255,255,.7);color:#fff}
+/* Accessibility / modes */
+body.largetext{font-size:18px}body.largetext .tile .name{font-size:20px}body.largetext .tile .sub{font-size:14px}body.largetext .row h2{font-size:30px}
+body.reducemotion *,body.reducemotion *::before,body.reducemotion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+body.hicontrast .focusable.focused{box-shadow:0 0 0 4px #000,0 0 0 9px #facc15,0 0 38px rgba(250,204,21,.9)!important}
+body.energy::before{animation:none;opacity:.30}body.energy::after{display:none}
+body.kids{--tile-w:238px;--tile-h:138px}
+body.apponly #hero,body.apponly #rows{display:none}
+#appOnlyGrid{display:none}body.apponly #appOnlyGrid{display:block}
+#dimOverlay{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:65}
+.rangeRow{display:flex;align-items:center;gap:16px}.rangeRow input[type=range]{flex:1;accent-color:#a855f7;height:34px}
+.tutArt{font-size:clamp(64px,12vw,120px);text-align:center;margin:8px 0 4px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+.tutDots{display:flex;gap:8px;justify-content:center;margin:20px 0}.tutDots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.35)}.tutDots i.on{background:#fff;width:28px;border-radius:99px}
+.notifItem,.smartTile{padding:16px;border-radius:20px;background:linear-gradient(150deg,rgba(255,255,255,.20),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(24px) saturate(2);margin-bottom:12px;text-align:left;width:100%}
+#ambient{position:fixed;inset:0;z-index:88;display:none;place-items:center;text-align:center;transition:background 1.2s}
+#ambient.open{display:grid}
+#ambient .big{font-size:clamp(70px,15vw,170px);font-weight:900;letter-spacing:-3px;text-shadow:0 6px 40px rgba(0,0,0,.55)}
+#ambient .tip{max-width:680px;margin:18px auto 0;padding:16px 24px;border-radius:22px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(24px) saturate(2);font-size:clamp(16px,2.4vw,24px)}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.badgeDot{position:absolute;top:4px;right:4px;width:12px;height:12px;border-radius:50%;background:#facc15;box-shadow:0 0 10px #facc15}
+.iconbtn{position:relative}
 </style>
 </head>
 <body data-theme="aurora">
@@ -183,11 +232,15 @@ body.editing .hint{display:none}
     <button class="navbtn focusable" id="navHome" type="button">Home</button>
     <button class="navbtn focusable" id="navApps" type="button">Apps</button>
     <button class="navbtn focusable" id="navGames" type="button">Games</button>
+    <button class="navbtn focusable" id="navLive" type="button">📺 Live</button>
     <button class="navbtn focusable" id="navStore" type="button">🛍 Store</button>
   </nav>
   <div class="topright">
     <button class="coinpill focusable" id="coinPill" type="button" aria-label="Sai Coins — open Store">🪙 <span id="coinCount">500</span></button>
+    <button class="iconbtn focusable" id="btnVoice" type="button" aria-label="Voice search">🎤</button>
     <button class="iconbtn focusable" id="btnSearch" type="button" aria-label="Search">⌕</button>
+    <button class="iconbtn focusable" id="btnNotif" type="button" aria-label="Notifications">🔔<span class="badgeDot" id="notifDot"></span></button>
+    <button class="iconbtn focusable" id="btnQuick" type="button" aria-label="Quick settings">⚡</button>
     <button class="iconbtn focusable" id="btnAdd" type="button" aria-label="Add app">＋</button>
     <button class="iconbtn focusable" id="btnSettings" type="button" aria-label="Settings">⚙</button>
     <div class="clockbox"><div class="clock" id="clock">--:--</div><div class="date" id="dateLine"></div></div>
@@ -209,9 +262,9 @@ body.editing .hint{display:none}
     <div class="dots" id="heroDots"></div>
   </section>
   <div id="rows"></div>
+  <section id="appOnlyGrid"><h2 style="margin-bottom:14px">▦ All apps <small style="color:var(--muted);font-size:14px">app-only mode</small></h2><div class="grid" id="appOnlyTiles"></div></section>
   <p class="empty">Streaming tiles open that service's website — sign in there with your own account. Press <b>F</b> on any app to pin or unpin it from Favourites. Long-press a tile to move it and change its order. Right-click a tile to change its icon, colour and name. Spend free Sai Coins in the 🛍 Store!</p>
 </main>
-<div class="hint"><b>← ↑ ↓ →</b> move &nbsp;·&nbsp; <b>Enter</b> open &nbsp;·&nbsp; <b>F</b> favourite &nbsp;·&nbsp; <b>E</b> / long-press reorder &nbsp;·&nbsp; <b>Esc</b> back</div>
 <div class="overlay" id="searchOverlay" role="dialog" aria-label="Search apps">
   <div class="sheet">
     <button class="iconbtn close focusable" data-close type="button" aria-label="Close">✕</button>
@@ -253,6 +306,19 @@ body.editing .hint{display:none}
     <div class="setrow"><div><b>Compact rows</b><p>Smaller tiles, more apps on screen.</p></div><button class="switch focusable" id="densitySw" type="button" aria-label="Compact rows"></button></div>
     <div class="setrow"><div><b>24-hour clock</b><p>Off shows 12-hour time with AM/PM.</p></div><button class="switch focusable" id="clockSw" type="button" aria-label="24 hour clock"></button></div>
     <div class="setrow"><div><b>Screensaver</b><p>Ambient clock after 60 seconds idle. Any key wakes it.</p></div><button class="switch focusable" id="saverSw" type="button" aria-label="Screensaver"></button></div>
+    <div class="field"><label>Icon theme</label><div class="choices" id="iconThemeChoices"></div></div>
+    <div class="setrow"><div><b>🧒 Kids mode</b><p>Only kid-safe apps, bigger brighter tiles. No PIN.</p></div><button class="switch focusable" id="kidsSw" type="button" aria-label="Kids mode"></button></div>
+    <div class="setrow"><div><b>▦ App-only mode</b><p>Simple grid of apps only — no hero, no rows.</p></div><button class="switch focusable" id="appOnlySw" type="button" aria-label="App only mode"></button></div>
+    <div class="setrow"><div><b>🔠 Larger text</b><p>Bigger words everywhere (accessibility).</p></div><button class="switch focusable" id="largeTextSw" type="button" aria-label="Larger text"></button></div>
+    <div class="setrow"><div><b>🐢 Reduce motion</b><p>Stops animations and shine sweeps.</p></div><button class="switch focusable" id="reduceMotionSw" type="button" aria-label="Reduce motion"></button></div>
+    <div class="setrow"><div><b>🟨 High-contrast focus</b><p>Thick yellow ring so focus is easy to see.</p></div><button class="switch focusable" id="hiContrastSw" type="button" aria-label="High contrast focus"></button></div>
+    <div class="setrow"><div><b>🌱 Energy saver</b><p>Dims the screen and stops the aurora animation.</p></div><button class="switch focusable" id="energySw" type="button" aria-label="Energy saver"></button></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 4px">
+      <button class="bigbtn ghost focusable" id="btnTutorial" type="button">🎓 Replay tutorial</button>
+      <button class="bigbtn ghost focusable" id="btnAmbient" type="button">🌅 Ambient mode</button>
+      <button class="bigbtn ghost focusable" id="btnSmart" type="button">🏠 Smart home</button>
+      <button class="bigbtn ghost focusable" id="btnCast" type="button">📡 Cast help</button>
+    </div>
     <div class="field" style="margin-top:20px"><label for="profileName">Current profile name</label><input id="profileName" maxlength="18"></div>
     <div class="field"><label>Profile colour</label><div class="swatches" id="profileColors"></div></div>
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
@@ -291,6 +357,7 @@ body.editing .hint{display:none}
     <div class="field"><label>Tile colour</label><div class="swatches" id="editColors"></div></div>
     <div class="editbtns">
       <button class="choice focusable" id="editPin" type="button">⭐ Pin favourite</button>
+      <button class="choice focusable" id="editWatch" type="button">🔖 Watchlist</button>
       <button class="choice focusable" id="editMove" type="button">↔ Move / change order</button>
       <button class="choice focusable" id="editReset" type="button">↺ Reset icon</button>
       <button class="choice focusable" id="editRemove" type="button" style="display:none">🗑 Remove app</button>
@@ -307,6 +374,52 @@ body.editing .hint{display:none}
   <button id="editIconBtn" type="button">🎨 Icon</button>
   <button id="editCancel" type="button">Cancel</button>
 </div>
+
+<div class="overlay" id="tutorialOverlay" role="dialog" aria-label="Tutorial"><div class="sheet" style="max-width:760px;text-align:center">
+<h2 id="tutTitle">Welcome</h2><div class="tutArt" id="tutArt">📺</div>
+<p class="lede" id="tutText" style="font-size:18px"></p><div class="tutDots" id="tutDots"></div>
+<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+<button class="bigbtn ghost focusable" id="tutSkip" type="button">Skip</button>
+<button class="bigbtn ghost focusable" id="tutBack" type="button">← Back</button>
+<button class="bigbtn focusable" id="tutNext" type="button">Next →</button></div></div></div>
+<div class="overlay" id="quickOverlay" role="dialog" aria-label="Quick settings"><div class="sheet">
+<button class="iconbtn close focusable" data-close type="button" aria-label="Close">✕</button>
+<h2>⚡ Quick Settings</h2><p class="lede">Press <b>Q</b> anytime. Wi-Fi/Bluetooth here are visual only — a web page cannot change your TV's radios.</p>
+<div class="qgrid">
+<button class="smartTile focusable" id="qsWifi" type="button"></button>
+<button class="smartTile focusable" id="qsBt" type="button"></button>
+<button class="smartTile focusable" id="qsAmbient" type="button">🌅<br><b>Ambient mode</b><p>Photo-frame clock &amp; tips</p></button>
+<button class="smartTile focusable" id="qsSaver" type="button">🌙<br><b>Screensaver</b><p>Start it now</p></button>
+<button class="smartTile focusable" id="qsFull" type="button">⛶<br><b>Fullscreen</b><p>Real TV feel</p></button>
+<button class="smartTile focusable" id="qsTut" type="button">🎓<br><b>Tutorial</b><p>Replay the tour</p></button>
+<button class="smartTile focusable" id="qsKids" type="button"></button>
+<button class="smartTile focusable" id="qsEnergy" type="button"></button>
+</div>
+<div class="field" style="margin-top:20px"><label>Icon theme</label><div class="choices" id="qsIconThemes"></div></div>
+<div class="setrow"><div><b>☀️ Brightness</b><p>Launcher dimming overlay.</p></div><div class="rangeRow" style="min-width:260px"><input class="focusable" type="range" id="qsBright" min="30" max="100" step="5" aria-label="Brightness"><b id="qsBrightVal"></b></div></div>
+<div class="setrow"><div><b>🔊 Launcher volume</b><p>Saved for launcher sounds; does not change TV volume.</p></div><div class="rangeRow" style="min-width:260px"><input class="focusable" type="range" id="qsVol" min="0" max="100" step="5" aria-label="Launcher volume"><b id="qsVolVal"></b></div></div>
+</div></div>
+<div class="overlay" id="notifOverlay" role="dialog" aria-label="Notifications"><div class="sheet">
+<button class="iconbtn close focusable" data-close type="button" aria-label="Close">✕</button>
+<h2>🔔 Notifications</h2><p class="lede">Made by Sai TV on this device — nothing leaves your browser.</p>
+<div id="notifList"></div>
+<button class="bigbtn ghost focusable" id="notifClear" type="button">Clear all</button></div></div>
+<div class="overlay" id="smartOverlay" role="dialog" aria-label="Smart home"><div class="sheet">
+<button class="iconbtn close focusable" data-close type="button" aria-label="Close">✕</button>
+<h2>🏠 Smart Home</h2><p class="lede">Open your real home apps, or flip the demo switches (demo only — they don't control real devices).</p>
+<div class="qgrid" id="smartGrid"></div></div></div>
+<div class="overlay" id="castOverlay" role="dialog" aria-label="Cast help"><div class="sheet">
+<button class="iconbtn close focusable" data-close type="button" aria-label="Close">✕</button>
+<h2>📡 Cast Sai TV to your TV</h2>
+<p class="lede">A web page can't cast itself, but your browser can:<br><br>
+<b>Chrome on laptop:</b> ⋮ menu → Cast… → pick your TV/Chromecast → Cast tab. Then press Fullscreen in Sai TV Settings.<br><br>
+<b>TV browser:</b> open <b>saisajiv.github.io/Sai-TV-Launcher</b> on the TV and bookmark it — arrow keys on the remote usually work.<br><br>
+<b>iPhone/iPad:</b> Control Centre → Screen Mirroring → your Apple TV / AirPlay TV, then open Sai TV in Safari.<br><br>
+Tip: turn on App-only mode for a super simple grid on the big screen.</p>
+<button class="bigbtn focusable" id="castFull" type="button">⛶ Go fullscreen now</button></div></div>
+<div id="ambient"><div><div class="big" id="ambClock">--:--</div><div class="sub" id="ambDate" style="font-size:clamp(17px,2.6vw,26px);color:rgba(255,255,255,.92)"></div>
+<div class="tip" id="ambTip"></div><div class="sub" style="margin-top:16px;color:rgba(255,255,255,.85)">Ambient Mode · press any key or tap to exit</div></div></div>
+<div id="dimOverlay"></div>
 <div id="screensaver"><div><div class="big" id="saverClock">--:--</div><div class="sub" id="saverDate"></div><div class="sub" style="margin-top:14px">Sai TV · press any key</div></div></div>
 <div class="toast" id="toast"></div>
 <script>
@@ -366,23 +479,23 @@ const store={
 let profiles=store.get("profiles",[{name:"Sai",color:0},{name:"Family",color:1},{name:"Guest",color:2}]);
 let profileIdx=Math.min(store.get("profileIdx",0),profiles.length-1);
 let custom=store.get("custom",[]);
-let settings=Object.assign({theme:"aurora",compact:false,h24:false,saver:true},store.get("settings",{}));
+let settings=Object.assign({theme:"aurora",compact:false,h24:false,saver:true,iconTheme:"colorful",kids:false,appOnly:false,largeText:false,reduceMotion:false,hiContrast:false,energy:false,brightness:100,volume:70,wifi:true,bt:false},store.get("settings",{}));
 function favs(){return store.get("favs."+profileIdx,["youtube","homehub","blobjump","radiowave","roblox","spotify"])}
 function setFavs(f){store.set("favs."+profileIdx,f)}
-function allApps(){return APPS.concat(custom,installedApps()).filter(a=>!isHidden(a))}
-function appById(id){return APPS.concat(custom,STORE_APPS).find(a=>a.id===id)}
+function allApps(){return APPS.concat(custom,installedApps(),typeof LIVE_APPS!=="undefined"?LIVE_APPS:[]).filter(a=>!isHidden(a)&&kidOK(a))}
+function appById(id){return APPS.concat(custom,STORE_APPS,typeof LIVE_APPS!=="undefined"?LIVE_APPS:[]).find(a=>a.id===id)}
 let toastT=null;
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2600)}
 function openApp(app){if(!app)return;const earned=earnCoins();toast("Opening "+viewApp(app).name+"…"+(earned?"  🪙 +5 Sai Coins ("+coins+" total)":""));window.open(app.url,"_blank","noopener")}
 function hexA(hex,a){const n=parseInt(hex.slice(1),16);return "rgba("+((n>>16)&255)+","+((n>>8)&255)+","+(n&255)+","+a+")"}
-function glassBg(c){return "linear-gradient(135deg,"+hexA(c[0],.58)+","+hexA(c[1],.58)+")"}
+function glassBg(c){return "linear-gradient(135deg,"+hexA(c[0],.30)+","+hexA(c[1],.30)+")"}
 let suppressClick=false;
 function tile(app,rowId){
  const v=viewApp(app);
  const b=document.createElement("button");b.type="button";b.className="tile focusable";b.dataset.appId=app.id;if(rowId)b.dataset.rowId=rowId;
  b.style.background=glassBg(v.c);
  const isFav=favs().includes(app.id);
- b.innerHTML='<span class="glyph"></span>'+(isFav?'<span class="star">⭐</span>':"")+'<span><span class="name"></span><br><span class="sub"></span></span>';
+ b.innerHTML='<span class="glyph"></span>'+(isFav?'<span class="star">⭐</span>':"")+((typeof watchlistIds!=="undefined"&&watchlistIds().includes(app.id))?'<span class="star" style="right:38px">🔖</span>':"")+'<span><span class="name"></span><br><span class="sub"></span></span>';
  b.querySelector(".glyph").textContent=v.glyph||v.name.charAt(0).toUpperCase();
  b.querySelector(".name").textContent=v.name;
  b.querySelector(".sub").textContent=v.sub||"";
@@ -455,8 +568,13 @@ function placedApps(){
 }
 function renderRows(){
  const wrap=$("rows");wrap.innerHTML="";
- const favApps=favs().map(appById).filter(Boolean).filter(a=>!isHidden(a)).map(a=>tile(a,"favs"));
+ const favApps=favs().map(appById).filter(Boolean).filter(a=>!isHidden(a)&&kidOK(a)).map(a=>tile(a,"favs"));
  wrap.appendChild(rowEl("⭐ Favourite Apps",profiles[profileIdx].name+"'s picks — press F to pin/unpin, long-press to reorder",favApps,"","favs"));
+ if(typeof extraRows==="function")extraRows(wrap);
+ const recentApps=(typeof recentList==="function"?recentList():[]).map(appById).filter(Boolean).filter(a=>!isHidden(a)&&kidOK(a));
+ if(recentApps.length){
+  wrap.appendChild(rowEl("▶ Continue Watching","your recently opened apps",recentApps.map(a=>tile(a,"continue")),"continue","continue"));
+ }
  const cont=CONTINUE.map(item=>{
    const b=document.createElement("button");b.type="button";b.className="tile focusable";
    b.style.background=glassBg(item.c);
@@ -465,10 +583,10 @@ function renderRows(){
    b.addEventListener("click",()=>{setFocus(b);toast("▶ Demo card — pick an app below to really watch")});
    return b;
  });
- wrap.appendChild(rowEl("▶ Continue Watching","demo cards",cont,"continue","continue"));
+ if(!recentApps.length)wrap.appendChild(rowEl("▶ Continue Watching","demo cards — open apps and this becomes yours",cont,"continue","continue"));
  const placed=placedApps();
  ROW_DEFS.forEach(([id,title,sub])=>{
-  const apps=placed[id]||[];
+  const apps=(placed[id]||[]).filter(a=>kidOK(a));
   if((id==="installed"||id==="custom")&&!apps.length)return;
   wrap.appendChild(rowEl(title,sub,apps.map(a=>tile(a,id)),"",id));
  });
@@ -627,8 +745,17 @@ $("addSave").addEventListener("click",()=>{
 /* Settings */
 function applySettings(){
  document.body.dataset.theme=settings.theme;
+ document.body.dataset.icons=settings.iconTheme||"colorful";
  document.body.classList.toggle("compact",!!settings.compact);
+ document.body.classList.toggle("kids",!!settings.kids);
+ document.body.classList.toggle("apponly",!!settings.appOnly);
+ document.body.classList.toggle("largetext",!!settings.largeText);
+ document.body.classList.toggle("reducemotion",!!settings.reduceMotion);
+ document.body.classList.toggle("hicontrast",!!settings.hiContrast);
+ document.body.classList.toggle("energy",!!settings.energy);
+ const dim=$("dimOverlay");if(dim)dim.style.opacity=String(Math.min(.72,Math.max(0,(100-(settings.brightness==null?100:settings.brightness))/100*.85)+(settings.energy?.16:0)));
  store.set("settings",settings);tickClock();
+ if(typeof renderAppOnly==="function")renderAppOnly();
 }
 function syncSettingsUI(){
  const tc=$("themeChoices");tc.innerHTML="";
@@ -640,6 +767,7 @@ function syncSettingsUI(){
  $("densitySw").classList.toggle("on",!!settings.compact);
  $("clockSw").classList.toggle("on",!!settings.h24);
  $("saverSw").classList.toggle("on",!!settings.saver);
+ if(typeof syncExtraSettings==="function")syncExtraSettings();
  $("profileName").value=profiles[profileIdx].name;
  renderSwatches($("profileColors"),profiles[profileIdx].color,i=>{
   profiles[profileIdx].color=i;store.set("profiles",profiles);renderProfiles();syncSettingsUI();
@@ -926,8 +1054,8 @@ function moveSelected(dir){
   const target=rows[rows.indexOf(row)+(dir==="up"?-1:1)];
   if(!target)return;
   const fromId=row.dataset.rowId,toId=target.dataset.rowId;
-  if(fromId==="favs"||toId==="favs"||toId==="continue"||fromId==="continue"){
-   toast("⭐ Favourites only move left/right — unpin with F to move rows");return;
+  if(["favs","continue","foryou","watchlist","live"].includes(fromId)||["favs","continue","foryou","watchlist","live"].includes(toId)){
+   toast("↔ This row only moves left/right — move apps between the main rows below");return;
   }
   const tTrack=target.querySelector(".track");
   const tTiles=Array.from(tTrack.querySelectorAll(".tile[data-app-id]"));
@@ -1075,6 +1203,235 @@ document.addEventListener("keyup",e=>{
  }
 },true);
 updateCoins();
+
+
+/* ===== Google TV 16-style features (web equivalents, original design) ===== */
+const LIVE_APPS=[
+{id:"live-yt",name:"YouTube Live",sub:"Live · opens site",glyph:"🔴",cat:"live",url:"https://www.youtube.com/live",c:["#ef4444","#7f1d1d"]},
+{id:"live-pluto",name:"Pluto TV",sub:"Free live TV · opens site",glyph:"🪐",cat:"live",url:"https://pluto.tv/",c:["#7c3aed","#1e1b4b"]},
+{id:"live-tubi",name:"Tubi",sub:"Free movies & live · opens site",glyph:"🍿",cat:"live",url:"https://tubitv.com/",c:["#f97316","#7c2d12"]},
+{id:"live-plex",name:"Plex Live TV",sub:"Free live channels · opens site",glyph:"▶",cat:"live",url:"https://watch.plex.tv/live-tv",c:["#eab308","#713f12"]},
+{id:"live-samsung",name:"Samsung TV Plus",sub:"Free live TV · opens site",glyph:"📺",cat:"live",url:"https://www.samsungtvplus.com/",c:["#2563eb","#0c1a4b"]},
+{id:"live-pbs",name:"PBS Kids Live",sub:"Kids live · opens site",glyph:"🧸",cat:"live",url:"https://pbskids.org/video/livetv",c:["#06b6d4","#155e75"]}
+];
+const KID_SAFE=new Set(["youtube","poki","scratch","minecraft","lichess","blobjump","saiapps","pianodoco","beatmaker","radiowave","homehub","saicard","store-khan","store-duolingo","store-codeorg","store-typing","store-wiki","store-nasa","store-natgeo","store-coolmath","store-pbskids","store-draw","live-pbs","live-yt"]);
+function kidOK(a){return !settings.kids||KID_SAFE.has(a.id)||a.cat==="custom"}
+function watchlistIds(){return store.get("watchlist",[])}
+function toggleWatch(id){
+ let w=watchlistIds();const app=appById(id)||LIVE_APPS.find(a=>a.id===id);
+ if(w.includes(id)){w=w.filter(x=>x!==id);toast("🔖 Removed "+(app?viewApp(app).name:id)+" from Watchlist")}
+ else{w.unshift(id);toast("🔖 Saved "+(app?viewApp(app).name:id)+" to Watchlist")}
+ store.set("watchlist",w);renderRows();renderAllApps();
+}
+function recentList(){return store.get("recent",[])}
+function noteRecent(id){
+ if(!id)return;let r=recentList().filter(x=>x!==id);r.unshift(id);store.set("recent",r.slice(0,10));
+}
+const _openAppOrig=openApp;
+openApp=function(app){if(app)noteRecent(app.id);_openAppOrig(app);setTimeout(()=>{if(!document.querySelector(".overlay.open")){renderRows();const t=document.querySelector('#rows .tile[data-app-id="'+app.id+'"]');if(t)setFocus(t)}},400)};
+function forYouApps(){
+ const favCats={};favs().map(appById).filter(Boolean).forEach(a=>{favCats[a.cat]=(favCats[a.cat]||0)+2});
+ recentList().map(appById).filter(Boolean).forEach(a=>{favCats[a.cat]=(favCats[a.cat]||0)+1});
+ const seen=new Set(favs().concat(recentList()));
+ return allApps().filter(a=>!seen.has(a.id)).sort((x,y)=>(favCats[y.cat]||0)-(favCats[x.cat]||0)).slice(0,10);
+}
+function extraRows(wrap){
+ const fy=forYouApps();
+ if(fy.length)wrap.appendChild(rowEl("✨ For You","picked from your favourites & recent apps — press W to save to Watchlist",fy.map(a=>tile(a,"foryou")),"","foryou"));
+ const wl=watchlistIds().map(id=>appById(id)||LIVE_APPS.find(a=>a.id===id)).filter(Boolean).filter(a=>!isHidden(a)&&kidOK(a));
+ wrap.appendChild(rowEl("🔖 Watchlist",wl.length?"saved by you — press W on any app to add/remove":"press W on any app to save it here",wl.map(a=>tile(a,"watchlist")),"","watchlist"));
+ const live=LIVE_APPS.filter(a=>kidOK(a));
+ if(live.length)wrap.appendChild(rowEl("📺 Live TV","free live channels — opens each site",live.map(a=>tile(a,"live")),"","live"));
+}
+function renderAppOnly(){
+ const g=$("appOnlyTiles");if(!g)return;g.innerHTML="";
+ allApps().forEach(a=>g.appendChild(tile(a)));
+}
+/* Icon themes + extra settings */
+const ICON_THEMES=[["colorful","🌈 Colorful"],["dark","⚫ Dark"],["light","⚪ Light"],["clear","💎 Clear"]];
+function renderIconThemeChoices(el){
+ if(!el)return;el.innerHTML="";
+ ICON_THEMES.forEach(([id,label])=>{
+  const b=document.createElement("button");b.type="button";
+  b.className="choice focusable"+((settings.iconTheme||"colorful")===id?" sel":"");b.textContent=label;
+  b.addEventListener("click",()=>{settings.iconTheme=id;applySettings();syncExtraSettings();renderRows();renderAllApps();toast("💎 Icon theme: "+label)});
+  el.appendChild(b);
+ });
+}
+function syncExtraSettings(){
+ renderIconThemeChoices($("iconThemeChoices"));renderIconThemeChoices($("qsIconThemes"));
+ const map=[["kidsSw","kids"],["appOnlySw","appOnly"],["largeTextSw","largeText"],["reduceMotionSw","reduceMotion"],["hiContrastSw","hiContrast"],["energySw","energy"]];
+ map.forEach(([id,key])=>{const el=$(id);if(el)el.classList.toggle("on",!!settings[key])});
+ const qw=$("qsWifi");if(qw)qw.innerHTML=(settings.wifi?"📶":"🚫")+"<br><b>Wi-Fi "+(settings.wifi?"On":"Off")+"</b><p>Visual only</p>";
+ const qb=$("qsBt");if(qb)qb.innerHTML=(settings.bt?"🔵":"⚪")+"<br><b>Bluetooth "+(settings.bt?"On":"Off")+"</b><p>Visual only</p>";
+ const qk=$("qsKids");if(qk)qk.innerHTML="🧒<br><b>Kids mode "+(settings.kids?"On":"Off")+"</b><p>Kid-safe apps, bigger tiles</p>";
+ const qe=$("qsEnergy");if(qe)qe.innerHTML="🌱<br><b>Energy saver "+(settings.energy?"On":"Off")+"</b><p>Dim + stop aurora</p>";
+ const br=$("qsBright");if(br){br.value=settings.brightness;$("qsBrightVal").textContent=settings.brightness+"%"}
+ const vo=$("qsVol");if(vo){vo.value=settings.volume;$("qsVolVal").textContent=settings.volume+"%"}
+ updateNotifDot();
+}
+[["kidsSw","kids","🧒 Kids mode"],["appOnlySw","appOnly","▦ App-only mode"],["largeTextSw","largeText","🔠 Larger text"],["reduceMotionSw","reduceMotion","🐢 Reduce motion"],["hiContrastSw","hiContrast","🟨 High-contrast focus"],["energySw","energy","🌱 Energy saver"]].forEach(([id,key,label])=>{
+ const el=$(id);if(el)el.addEventListener("click",()=>{settings[key]=!settings[key];applySettings();syncExtraSettings();renderRows();renderAllApps();toast(label+": "+(settings[key]?"ON":"OFF"))});
+});
+/* Quick settings */
+function openQuick(){syncExtraSettings();openOverlay("quickOverlay")}
+$("btnQuick").addEventListener("click",openQuick);
+$("qsWifi").addEventListener("click",()=>{settings.wifi=!settings.wifi;applySettings();syncExtraSettings();toast("📶 Wi-Fi display "+(settings.wifi?"on":"off")+" (visual only)")});
+$("qsBt").addEventListener("click",()=>{settings.bt=!settings.bt;applySettings();syncExtraSettings();toast("Bluetooth display "+(settings.bt?"on":"off")+" (visual only)")});
+$("qsKids").addEventListener("click",()=>{settings.kids=!settings.kids;applySettings();syncExtraSettings();renderRows();renderAllApps();toast("🧒 Kids mode "+(settings.kids?"ON — kid-safe apps only":"OFF"))});
+$("qsEnergy").addEventListener("click",()=>{settings.energy=!settings.energy;applySettings();syncExtraSettings();toast("🌱 Energy saver "+(settings.energy?"ON":"OFF"))});
+$("qsAmbient").addEventListener("click",()=>{closeOverlays();startAmbient()});
+$("qsSaver").addEventListener("click",()=>{closeOverlays();$("screensaver").classList.add("open")});
+$("qsFull").addEventListener("click",()=>$("btnFullscreen").click());
+$("qsTut").addEventListener("click",()=>startTutorial());
+$("qsBright").addEventListener("input",e=>{settings.brightness=+e.target.value;applySettings();$("qsBrightVal").textContent=settings.brightness+"%"});
+$("qsVol").addEventListener("input",e=>{settings.volume=+e.target.value;applySettings();$("qsVolVal").textContent=settings.volume+"%"});
+$("btnAmbient").addEventListener("click",()=>{closeOverlays();startAmbient()});
+$("btnSmart").addEventListener("click",()=>{renderSmart();openOverlay("smartOverlay")});
+$("btnCast").addEventListener("click",()=>openOverlay("castOverlay"));
+$("castFull").addEventListener("click",()=>$("btnFullscreen").click());
+$("btnTutorial").addEventListener("click",()=>startTutorial());
+$("navLive").addEventListener("click",()=>{
+ const rows=document.querySelectorAll(".row");
+ for(const r of rows){if(r.querySelector("h2").textContent.includes("Live TV")){r.scrollIntoView({behavior:"smooth",block:"start"});const t=r.querySelector(".tile");if(t)setTimeout(()=>setFocus(t),350);break}}
+});
+$("editWatch").addEventListener("click",()=>{if(editAppId){toggleWatch(editAppId);renderEditPreview()}});
+/* Ambient mode */
+const AMBIENT_SCENES=[
+"radial-gradient(900px 600px at 20% 15%,rgba(34,211,238,.65),transparent 60%),radial-gradient(900px 600px at 85% 85%,rgba(139,92,246,.6),transparent 60%),linear-gradient(160deg,#071026,#120826)",
+"radial-gradient(900px 600px at 15% 10%,rgba(249,115,22,.65),transparent 60%),radial-gradient(900px 600px at 90% 90%,rgba(236,72,153,.55),transparent 60%),linear-gradient(160deg,#1d0a24,#12061f)",
+"radial-gradient(900px 600px at 80% 12%,rgba(34,197,94,.55),transparent 60%),radial-gradient(900px 600px at 15% 88%,rgba(20,184,166,.5),transparent 60%),linear-gradient(160deg,#03140d,#02100b)",
+"radial-gradient(900px 600px at 50% 0%,rgba(168,85,247,.7),transparent 62%),linear-gradient(160deg,#000,#0d0218 60%,#000)"];
+const AMBIENT_TIPS=["💡 Tip: long-press any tile to move it and change the order.","🪙 Tip: claim your +100 Sai Coins daily bonus in the Store.","🎤 Tip: tap the microphone and say “open YouTube”.","🔖 Tip: press W on an app to save it to your Watchlist.","💎 Tip: try the Clear icon theme in Quick Settings (Q).","🧒 Tip: Kids mode shows only kid-safe apps with bigger tiles."];
+let ambIdx=0,ambTimer=null;
+function paintAmbient(){
+ const now=new Date();
+ $("ambClock").textContent=fmtTime(now);
+ $("ambDate").textContent=now.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ $("ambTip").textContent=AMBIENT_TIPS[ambIdx%AMBIENT_TIPS.length];
+ $("ambient").style.background=AMBIENT_SCENES[ambIdx%AMBIENT_SCENES.length];
+}
+function startAmbient(){
+ ambIdx=0;paintAmbient();$("ambient").classList.add("open");
+ clearInterval(ambTimer);ambTimer=setInterval(()=>{ambIdx++;paintAmbient()},9000);
+}
+function stopAmbient(){$("ambient").classList.remove("open");clearInterval(ambTimer)}
+$("ambient").addEventListener("click",stopAmbient);
+/* Notifications */
+function notifItems(){
+ if(store.get("notifCleared","")===new Date().toDateString())return [];
+ const items=[];
+ if(store.get("lastBonus","")!==new Date().toDateString())items.push({icon:"🎁",title:"Daily bonus ready",text:"+100 free Sai Coins waiting in the 🛍 Store.",act:()=>openStore()});
+ items.push({icon:"🛍",title:"Store picks",text:"Khan Academy and PBS Kids are FREE in the Sai Store.",act:()=>openStore()});
+ if(!store.get("tutorialDone",false))items.push({icon:"🎓",title:"New here?",text:"Take the 1-minute Sai TV tutorial.",act:()=>startTutorial()});
+ if(watchlistIds().length)items.push({icon:"🔖",title:"Your Watchlist",text:watchlistIds().length+" saved app(s) ready on the home screen.",act:()=>{closeOverlays();window.scrollTo({top:0,behavior:"smooth"})}});
+ items.push({icon:"💎",title:"New icon themes",text:"Dark, Light and Clear glass icons — press Q to try them.",act:()=>openQuick()});
+ return items;
+}
+function updateNotifDot(){const d=$("notifDot");if(d)d.style.display=notifItems().length?"":"none"}
+function renderNotifs(){
+ const list=$("notifList");list.innerHTML="";
+ const items=notifItems();
+ if(!items.length){list.innerHTML='<p class="empty">All caught up 🎉</p>';return}
+ items.forEach(n=>{
+  const b=document.createElement("button");b.type="button";b.className="notifItem focusable";
+  b.innerHTML="<b></b><p style='color:var(--muted);margin-top:4px'></p>";
+  b.querySelector("b").textContent=n.icon+" "+n.title;b.querySelector("p").textContent=n.text;
+  b.addEventListener("click",()=>n.act());list.appendChild(b);
+ });
+}
+$("btnNotif").addEventListener("click",()=>{renderNotifs();openOverlay("notifOverlay")});
+$("notifClear").addEventListener("click",()=>{store.set("notifCleared",new Date().toDateString());renderNotifs();updateNotifDot();toast("🔔 Notifications cleared for today")});
+/* Smart home */
+function renderSmart(){
+ const g=$("smartGrid");g.innerHTML="";
+ const links=[["📷","SaiCams","Your home cameras",GH+"SaiCams/"],["⌂","Home Hub","Your dashboard",GH+"HomeHub/"],["📡","RadioWave","Music for the room",GH+"RadioWave/"]];
+ links.forEach(([icon,name,sub,url])=>{
+  const b=document.createElement("button");b.type="button";b.className="smartTile focusable";
+  b.innerHTML=icon+"<br><b></b><p></p>";b.querySelector("b").textContent=name;b.querySelector("p").textContent=sub;
+  b.addEventListener("click",()=>window.open(url,"_blank","noopener"));g.appendChild(b);
+ });
+ const demo=store.get("smartDemo",{lights:true,fan:false,tv:true});
+ [["lights","💡","Living room lights"],["fan","🌀","Fan"],["tv","📺","TV power"]].forEach(([key,icon,name])=>{
+  const b=document.createElement("button");b.type="button";b.className="smartTile focusable";
+  const paint=()=>{b.innerHTML=icon+"<br><b>"+name+": "+(demo[key]?"ON":"OFF")+"</b><p>Demo switch — not a real device</p>"};
+  paint();
+  b.addEventListener("click",()=>{demo[key]=!demo[key];store.set("smartDemo",demo);paint();setFocus(b);toast(icon+" "+name+" "+(demo[key]?"ON":"OFF")+" (demo)")});
+  g.appendChild(b);
+ });
+}
+/* Voice search / assistant */
+function voiceCommand(raw){
+ const text=(raw||"").trim().toLowerCase();if(!text)return;
+ toast("🎤 Heard: “"+raw+"”");
+ if(/store|shop|coins/.test(text)){openStore();return}
+ if(/quick settings/.test(text)){openQuick();return}
+ if(/settings/.test(text)){syncSettingsUI();openOverlay("settingsOverlay");return}
+ if(/ambient/.test(text)){startAmbient();return}
+ if(/live/.test(text)){$("navLive").click();return}
+ if(/tutorial|help/.test(text)){startTutorial();return}
+ const q=text.replace(/^(open|play|launch|go to|search for|search)\s+/,"");
+ const app=allApps().find(a=>a.name.toLowerCase()===q)||allApps().find(a=>a.name.toLowerCase().includes(q)||q.includes(a.name.toLowerCase()));
+ if(app){openApp(app);return}
+ $("searchInput").value=q;renderSearch(q);openOverlay("searchOverlay");
+ setTimeout(()=>openKeyboard($("searchInput"),"Search apps",()=>{const t=$("searchResults").querySelector(".tile");if(t)setFocus(t)}),80);
+}
+$("btnVoice").addEventListener("click",()=>{
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){toast("🎤 Voice needs Chrome/Edge — opening keyboard search instead");$("btnSearch").click();return}
+ try{
+  const rec=new SR();rec.lang="en-IN";rec.interimResults=false;rec.maxAlternatives=1;
+  toast("🎤 Listening… say “open YouTube” or “search chess”");
+  rec.onresult=e=>voiceCommand(e.results[0][0].transcript);
+  rec.onerror=()=>{toast("🎤 Didn't catch that — opening keyboard search");$("btnSearch").click()};
+  rec.start();
+ }catch(e){toast("🎤 Voice unavailable here — opening keyboard search");$("btnSearch").click()}
+});
+/* Tutorial */
+const TUT_STEPS=[
+{art:"📺",title:"Welcome to Sai TV!",text:"Your TV home screen — apps, games, Live TV, music and your own apps, all in transparent Liquid Glass. This quick tour takes under a minute."},
+{art:"🎮",title:"Use it like a remote",text:"Arrow keys move the glowing focus. Enter opens. Esc goes back. F pins a favourite, W saves to your Watchlist, Q opens Quick Settings. Gamepad and touch work too."},
+{art:"↔️",title:"Move & restyle apps",text:"Long-press any tile (or press E) — tiles jiggle, arrows move it between rows, Enter saves. Right-click a tile to change its icon, colour and name."},
+{art:"🛍",title:"Sai Store & coins",text:"Buy extra apps with free Sai Coins 🪙 — no real money ever. Claim +100 daily, earn +5 when you open apps. Bought apps install on your home screen."},
+{art:"🎤",title:"Search & voice",text:"Tap 🔍 for the glass keyboard, or 🎤 and say “open YouTube”, “search chess” or “open store”. Voice works in Chrome/Edge; keyboard always works."},
+{art:"💎",title:"Profiles, themes & more",text:"Switch profiles from your avatar. Press Q for icon themes (Dark, Light, Clear), Kids mode, Ambient mode, brightness and accessibility. Replay this tour anytime in Settings. Have fun, Sai!"}
+];
+let tutIdx=0;
+function paintTutorial(){
+ const st=TUT_STEPS[tutIdx];
+ $("tutArt").textContent=st.art;$("tutTitle").textContent=st.title;$("tutText").textContent=st.text;
+ $("tutBack").style.visibility=tutIdx===0?"hidden":"visible";
+ $("tutNext").textContent=tutIdx===TUT_STEPS.length-1?"Start watching ▶":"Next →";
+ const d=$("tutDots");d.innerHTML="";
+ TUT_STEPS.forEach((_,n)=>{const i=document.createElement("i");if(n===tutIdx)i.className="on";d.appendChild(i)});
+ setFocus($("tutNext"));
+}
+function startTutorial(){tutIdx=0;openOverlay("tutorialOverlay");paintTutorial()}
+function endTutorial(){
+ store.set("tutorialDone",true);closeOverlays();updateNotifDot();
+ toast("🎉 You're ready! Arrow keys + Enter, like a remote");
+}
+$("tutNext").addEventListener("click",()=>{if(tutIdx>=TUT_STEPS.length-1)endTutorial();else{tutIdx++;paintTutorial()}});
+$("tutBack").addEventListener("click",()=>{if(tutIdx>0){tutIdx--;paintTutorial()}});
+$("tutSkip").addEventListener("click",endTutorial);
+/* Extra keys: Q quick, W watchlist, V voice, ambient exit */
+document.addEventListener("keydown",e=>{
+ if($("tutorialOverlay").classList.contains("open")&&e.key==="Escape"){e.preventDefault();e.stopPropagation();endTutorial();return}
+ if(focused&&focused.type==="range"&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){
+  e.preventDefault();e.stopPropagation();
+  focused.value=+focused.value+(e.key==="ArrowRight"?5:-5);
+  focused.dispatchEvent(new Event("input",{bubbles:true}));return;
+ }
+ if($("ambient").classList.contains("open")){e.preventDefault();e.stopPropagation();stopAmbient();return}
+ if(kb.open||editMode)return;
+ const typing=/INPUT|TEXTAREA/.test(document.activeElement&&document.activeElement.tagName||"");
+ if(typing)return;
+ const k=e.key.toLowerCase();
+ if(k==="q"&&!document.querySelector(".overlay.open")){e.preventDefault();openQuick()}
+ else if(k==="w"&&focused&&focused.dataset.appId&&!document.querySelector(".overlay.open")){e.preventDefault();toggleWatch(focused.dataset.appId)}
+ else if(k==="v"&&!document.querySelector(".overlay.open")){e.preventDefault();$("btnVoice").click()}
+},true);
+setTimeout(()=>{updateNotifDot();if(!store.get("tutorialDone",false))startTutorial()},700);
 
 /* Init */
 applySettings();renderProfiles();renderRows();renderAllApps();renderSearch("");
