@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>Sai TV Launcher</title>
+<meta name="description" content="Sai TV — a TV home screen launcher. Use arrow keys like a remote, press Enter to open.">
+<meta name="theme-color" content="#070812">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta property="og:title" content="Sai TV Launcher">
+<meta property="og:description" content="A TV home screen for Sai — apps, games, music and favourites, remote-style navigation.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://saisajiv.github.io/Sai-TV-Launcher/">
+<meta property="og:image" content="https://saisajiv.github.io/Sai-TV-Launcher/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sai TV Launcher">
+<meta name="twitter:image" content="https://saisajiv.github.io/Sai-TV-Launcher/logo.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--accent:#8b5cf6;--accent2:#22d3ee;--text:#fff;--muted:rgba(255,255,255,.72);--tile-w:196px;--tile-h:112px}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);min-height:100dvh;overflow-x:hidden;background:#070812;transition:background .6s}
+body[data-theme="aurora"]{background:radial-gradient(900px 520px at 12% -10%,rgba(34,211,238,.45),transparent 60%),radial-gradient(900px 560px at 92% 0%,rgba(236,72,153,.38),transparent 60%),radial-gradient(1100px 700px at 50% 115%,rgba(139,92,246,.55),transparent 62%),linear-gradient(160deg,#070b24,#0b1030 55%,#120826)}
+body[data-theme="midnight"]{background:radial-gradient(800px 500px at 85% -10%,rgba(59,130,246,.35),transparent 60%),linear-gradient(160deg,#02040d,#071026 60%,#02040d)}
+body[data-theme="sunset"]{background:radial-gradient(900px 540px at 15% 0%,rgba(249,115,22,.5),transparent 60%),radial-gradient(900px 560px at 95% 10%,rgba(236,72,153,.45),transparent 60%),linear-gradient(160deg,#1d0a24,#2b0f2e 55%,#12061f)}
+body[data-theme="forest"]{background:radial-gradient(900px 540px at 10% 0%,rgba(34,197,94,.38),transparent 60%),radial-gradient(900px 560px at 95% 0%,rgba(20,184,166,.35),transparent 60%),linear-gradient(160deg,#03140d,#06231a 55%,#02100b)}
+body[data-theme="purpleblack"]{background:radial-gradient(900px 540px at 50% -15%,rgba(168,85,247,.5),transparent 62%),linear-gradient(160deg,#000,#0d0218 60%,#000)}
+body.compact{--tile-w:158px;--tile-h:92px}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:18px;padding:18px clamp(18px,4vw,54px);background:linear-gradient(180deg,rgba(0,0,0,.42),transparent);backdrop-filter:blur(6px)}
+.logo{font-size:clamp(24px,3vw,36px);font-weight:900;letter-spacing:-.5px;display:flex;align-items:center;gap:10px}
+.logo .play{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:19px;box-shadow:0 8px 26px rgba(139,92,246,.55)}
+.logo span{color:var(--accent2)}
+.nav{display:flex;gap:8px;margin-left:12px}
+.navbtn{padding:10px 18px;border-radius:999px;font-weight:700;color:var(--muted);transition:.18s}
+.topright{margin-left:auto;display:flex;align-items:center;gap:16px}
+.clockbox{text-align:right;line-height:1.15}
+.clock{font-size:clamp(20px,2.4vw,30px);font-weight:800;font-variant-numeric:tabular-nums}
+.date{font-size:13px;color:var(--muted)}
+.avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:20px;background:linear-gradient(135deg,#8b5cf6,#ec4899);border:2px solid rgba(255,255,255,.55);flex:none}
+.focusable{outline:none;transition:transform .18s ease,box-shadow .18s ease,background .18s}
+.focusable.focused{transform:scale(1.07);box-shadow:0 0 0 3px #fff,0 0 0 6px var(--accent),0 18px 44px rgba(0,0,0,.55);z-index:5;position:relative}
+.navbtn.focused,.iconbtn.focused{background:rgba(255,255,255,.18);color:#fff}
+.iconbtn{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:21px;background:rgba(255,255,255,.10)}
+main{padding:6px clamp(18px,4vw,54px) 90px}
+.hero{position:relative;border-radius:28px;overflow:hidden;min-height:clamp(250px,42vh,420px);display:flex;align-items:flex-end;padding:clamp(22px,4vw,48px);margin:8px 0 30px;box-shadow:0 24px 60px rgba(0,0,0,.45);background:linear-gradient(120deg,#312e81,#7c3aed 55%,#db2777)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.68),rgba(0,0,0,.18) 60%,transparent),radial-gradient(600px 300px at 88% 20%,rgba(255,255,255,.28),transparent 60%)}
+.hero-art{position:absolute;right:clamp(16px,6vw,90px);top:50%;transform:translateY(-50%);font-size:clamp(90px,16vw,190px);filter:drop-shadow(0 24px 34px rgba(0,0,0,.45))}
+.hero-in{position:relative;z-index:2;max-width:640px}
+.hero-tag{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-size:clamp(38px,6vw,72px);line-height:1.02;letter-spacing:-1.5px;margin-bottom:12px}
+.hero p{font-size:clamp(15px,1.8vw,20px);color:rgba(255,255,255,.88);margin-bottom:22px;max-width:520px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.bigbtn{padding:15px 30px;border-radius:999px;background:#fff;color:#111;font-weight:900;font-size:17px}
+.bigbtn.ghost{background:rgba(255,255,255,.18);color:#fff;backdrop-filter:blur(8px)}
+.dots{position:absolute;z-index:2;right:28px;bottom:24px;display:flex;gap:8px}
+.dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.4)}
+.dots i.on{background:#fff;width:26px;border-radius:99px}
+.row{margin:0 0 30px}
+.row h2{font-size:clamp(19px,2.2vw,26px);font-weight:850;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.row h2 small{font-size:13px;color:var(--muted);font-weight:600}
+.track{display:flex;gap:16px;overflow-x:auto;padding:14px 6px 18px;scrollbar-width:none;scroll-behavior:smooth}
+.track::-webkit-scrollbar{display:none}
+.tile{flex:none;width:var(--tile-w);height:var(--tile-h);border-radius:20px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.35);text-align:left}
+.tile::after{content:"";position:absolute;inset:0;background:radial-gradient(240px 130px at 90% -20%,rgba(255,255,255,.35),transparent 60%)}
+.tile .glyph{font-size:34px;font-weight:900;position:relative;z-index:1;text-shadow:0 3px 12px rgba(0,0,0,.35)}
+.tile .name{font-weight:850;font-size:17px;position:relative;z-index:1;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+.tile .sub{font-size:12px;color:rgba(255,255,255,.85);position:relative;z-index:1}
+.tile .star{position:absolute;top:10px;right:12px;z-index:2;font-size:17px;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.continue .tile{height:calc(var(--tile-h) + 26px)}
+.bar{height:6px;border-radius:99px;background:rgba(255,255,255,.35);overflow:hidden;position:relative;z-index:1;margin-top:8px}
+.bar i{display:block;height:100%;background:#fff;border-radius:99px}
+.hint{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:30;background:rgba(10,10,24,.72);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16);padding:10px 20px;border-radius:999px;font-size:13.5px;color:var(--muted);white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+.hint b{color:#fff}
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(3,4,14,.72);backdrop-filter:blur(16px);display:none;padding:clamp(16px,4vw,48px);overflow:auto}
+.overlay.open{display:block}
+.sheet{max-width:980px;margin:0 auto;background:rgba(22,22,42,.88);border:1px solid rgba(255,255,255,.16);border-radius:28px;padding:clamp(20px,3.5vw,38px);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.sheet h2{font-size:clamp(26px,4vw,38px);margin-bottom:6px}
+.sheet .lede{color:var(--muted);margin-bottom:22px;line-height:1.5}
+.close{float:right}
+.searchbox{width:100%;padding:18px 22px;border-radius:18px;border:2px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font-size:20px;outline:none;margin-bottom:22px}
+.searchbox:focus{border-color:var(--accent2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:16px}
+.grid .tile{width:auto}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:750;margin-bottom:8px}
+.field input{width:100%;padding:14px 16px;border-radius:14px;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-size:16px;outline:none}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.swatch{width:46px;height:46px;border-radius:14px;border:3px solid transparent}
+.swatch.sel{border-color:#fff}
+.choices{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.choice{padding:12px 20px;border-radius:999px;background:rgba(255,255,255,.1);font-weight:750}
+.choice.sel{background:#fff;color:#111}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.setrow p{color:var(--muted);font-size:14px;margin-top:3px;line-height:1.45}
+.switch{width:64px;height:36px;border-radius:99px;background:rgba(255,255,255,.22);position:relative;flex:none;transition:.2s}
+.switch::after{content:"";position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;transition:.2s}
+.switch.on{background:var(--accent)}
+.switch.on::after{left:32px}
+.profiles{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 8px}
+.profile{display:flex;flex-direction:column;align-items:center;gap:9px;padding:18px 22px;border-radius:22px;background:rgba(255,255,255,.07);min-width:132px}
+.profile .avatar{width:72px;height:72px;font-size:30px}
+.profile.sel{box-shadow:inset 0 0 0 2px var(--accent2)}
+.profile small{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:74px;transform:translate(-50%,20px);z-index:80;background:#fff;color:#111;font-weight:750;padding:13px 24px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#screensaver{position:fixed;inset:0;z-index:90;display:none;place-items:center;text-align:center;background:radial-gradient(900px 600px at 20% 15%,rgba(139,92,246,.55),transparent 60%),radial-gradient(900px 600px at 85% 85%,rgba(34,211,238,.45),transparent 60%),#04040e}
+#screensaver.open{display:grid}
+#screensaver .big{font-size:clamp(70px,15vw,170px);font-weight:900;letter-spacing:-3px;font-variant-numeric:tabular-nums}
+#screensaver .sub{color:var(--muted);font-size:clamp(16px,2.4vw,24px)}
+.empty{color:var(--muted);padding:18px 4px;line-height:1.55}
+@media(max-width:700px){.nav{display:none}.date{display:none}.hero-art{opacity:.35}.hint{font-size:12px}}
+</style>
+</head>
+<body data-theme="aurora">
+<header class="topbar">
+  <div class="logo"><span class="play">▶</span>Sai&nbsp;<span>TV</span></div>
+  <nav class="nav">
+    <button class="navbtn focusable" id="navHome" type="button">Home</button>
+    <button class="navbtn focusable" id="navApps" type="button">Apps</button>
+    <button class="navbtn focusable" id="navGames" type="button">Games</button>
+  </nav>
+  <div class="topright">
+    <button class="iconbtn focusable" id="btnSearch" type="button" aria-label="Search">⌕</button>
+    <button class="iconbtn focusable" id="btnAdd" type="button" aria-label="Add app">＋</button>
+    <button class="iconbtn focusable" id="btnSettings" type="button" aria-label="Settings">⚙</button>
+    <div class="clockbox"><div class="clock" id="clock">--:--</div><div class="date" id="dateLine"></div></div>
+    <button class="avatar focusable" id="btnProfile" type="button" aria-label="Profiles">S</button>
+  </div>
+</header>
+<main id="home">
+  <section class="hero" id="hero">
+    <div class="hero-art" id="heroArt">🎬</div>
+    <div class="hero-in">
+      <span class="hero-tag" id="heroTag">Featured</span>
+      <h1 id="heroTitle">Welcome to Sai TV</h1>
+      <p id="heroText">Your apps, games and music on one big screen. Use the arrow keys like a TV remote.</p>
+      <div class="hero-btns">
+        <button class="bigbtn focusable" id="heroOpen" type="button">▶ Open</button>
+        <button class="bigbtn ghost focusable" id="heroNext" type="button">Next pick →</button>
+      </div>
+    </div>
+    <div class="dots" id="heroDots"></div>
+  </section>
+  <div id="rows"></div>
+  <p class="empty">Streaming tiles open that service's website — sign in there with your own account. Press <b>F</b> on any app to pin or unpin it from Favourites. Long-press (or right-click) a tile too.</p>
+</main>
+<div class="hint"><b>← ↑ ↓ →</b> move &nbsp;·&nbsp; <b>Enter</b> open &nbsp;·&nbsp; <b>F</b> favourite &nbsp;·&nbsp; <b>Esc</b> back</div>
+<div class="overlay" id="searchOverlay" role="dialog" aria-label="Search apps">
+  <div class="sheet">
+    <button class="iconbtn close focusable" data-close type="button" aria-label="Close">✕</button>
+    <h2>Search</h2><p class="lede">Type an app name, then press ↓ and Enter to open it.</p>
+    <input class="searchbox" id="searchInput" type="search" placeholder="Search apps…" autocomplete="off">
+    <div class="grid" id="searchResults"></div>
+  </div>
+</div>
+<div class="overlay" id="appsOverlay" role="dialog" aria-label="All apps">
+  <div class="sheet">
+    <button class="iconbtn close focusable" data-close type="button" aria-label="Close">✕</button>
+    <h2>All apps</h2><p class="lede">Everything on Sai TV. Press F to pin a favourite.</p>
+    <div class="grid" id="allApps"></div>
+  </div>
+</div>
+<div class="overlay" id="profileOverlay" role="dialog" aria-label="Profiles">
+  <div class="sheet">
+    <button class="iconbtn close focusable" data-close type="button" aria-label="Close">✕</button>
+    <h2>Who's watching?</h2><p class="lede">Each profile keeps its own favourites. Edit names and colours in Settings.</p>
+    <div class="profiles" id="profileList"></div>
+  </div>
+</div>
+<div class="overlay" id="addOverlay" role="dialog" aria-label="Add custom app">
+  <div class="sheet">
+    <button class="iconbtn close focusable" data-close type="button" aria-label="Close">✕</button>
+    <h2>Add your own app</h2><p class="lede">Add any website as a TV tile. It saves on this device only.</p>
+    <div class="field"><label for="addName">App name</label><input id="addName" placeholder="e.g. My Game"></div>
+    <div class="field"><label for="addUrl">Website link</label><input id="addUrl" placeholder="https://example.com" inputmode="url"></div>
+    <div class="field"><label>Tile colour</label><div class="swatches" id="addColors"></div></div>
+    <button class="bigbtn focusable" id="addSave" type="button">＋ Add to Sai TV</button>
+    <div id="customList" style="margin-top:26px"></div>
+  </div>
+</div>
+<div class="overlay" id="settingsOverlay" role="dialog" aria-label="Settings">
+  <div class="sheet">
+    <button class="iconbtn close focusable" data-close type="button" aria-label="Close">✕</button>
+    <h2>Settings</h2><p class="lede">Make Sai TV yours. Everything saves on this device.</p>
+    <div class="field"><label>Wallpaper theme</label><div class="choices" id="themeChoices"></div></div>
+    <div class="setrow"><div><b>Compact rows</b><p>Smaller tiles, more apps on screen.</p></div><button class="switch focusable" id="densitySw" type="button" aria-label="Compact rows"></button></div>
+    <div class="setrow"><div><b>24-hour clock</b><p>Off shows 12-hour time with AM/PM.</p></div><button class="switch focusable" id="clockSw" type="button" aria-label="24 hour clock"></button></div>
+    <div class="setrow"><div><b>Screensaver</b><p>Ambient clock after 60 seconds idle. Any key wakes it.</p></div><button class="switch focusable" id="saverSw" type="button" aria-label="Screensaver"></button></div>
+    <div class="field" style="margin-top:20px"><label for="profileName">Current profile name</label><input id="profileName" maxlength="18"></div>
+    <div class="field"><label>Profile colour</label><div class="swatches" id="profileColors"></div></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
+      <button class="bigbtn focusable" id="profileSave" type="button">Save profile</button>
+      <button class="bigbtn ghost focusable" id="btnFullscreen" type="button">⛶ Fullscreen</button>
+      <button class="bigbtn ghost focusable" id="btnReset" type="button">Reset Sai TV</button>
+    </div>
+  </div>
+</div>
+<div id="screensaver"><div><div class="big" id="saverClock">--:--</div><div class="sub" id="saverDate"></div><div class="sub" style="margin-top:14px">Sai TV · press any key</div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const GH="https://saisajiv.github.io/";
+const APPS=[
+{id:"youtube",name:"YouTube",sub:"Videos",glyph:"▶",cat:"streaming",url:"https://www.youtube.com/",c:["#ef4444","#991b1b"]},
+{id:"netflix",name:"Netflix",sub:"Movies & shows",glyph:"N",cat:"streaming",url:"https://www.netflix.com/",c:["#111827","#dc2626"]},
+{id:"prime",name:"Prime Video",sub:"Movies & shows",glyph:"P",cat:"streaming",url:"https://www.primevideo.com/",c:["#0ea5e9","#1e3a8a"]},
+{id:"hotstar",name:"Disney+ Hotstar",sub:"Cricket & shows",glyph:"✦",cat:"streaming",url:"https://www.hotstar.com/",c:["#1e1b4b","#2563eb"]},
+{id:"appletv",name:"Apple TV+",sub:"Originals",glyph:"",cat:"streaming",url:"https://tv.apple.com/",c:["#111827","#374151"]},
+{id:"zee5",name:"ZEE5",sub:"Shows & movies",glyph:"Z",cat:"streaming",url:"https://www.zee5.com/",c:["#7c3aed","#db2777"]},
+{id:"sonyliv",name:"Sony LIV",sub:"Shows & sport",glyph:"S",cat:"streaming",url:"https://www.sonyliv.com/",c:["#0f172a","#0369a1"]},
+{id:"jiocinema",name:"JioCinema",sub:"Movies & sport",glyph:"J",cat:"streaming",url:"https://www.jiocinema.com/",c:["#db2777","#7c2d12"]},
+{id:"crazygames",name:"CrazyGames",sub:"Browser games",glyph:"🎮",cat:"games",url:"https://www.crazygames.com/",c:["#7c3aed","#312e81"]},
+{id:"poki",name:"Poki",sub:"Kids games",glyph:"🕹",cat:"games",url:"https://poki.com/",c:["#06b6d4","#155e75"]},
+{id:"roblox",name:"Roblox",sub:"Play & create",glyph:"⬛",cat:"games",url:"https://www.roblox.com/",c:["#374151","#030712"]},
+{id:"scratch",name:"Scratch",sub:"Make games",glyph:"🐱",cat:"games",url:"https://scratch.mit.edu/",c:["#f59e0b","#ea580c"]},
+{id:"lichess",name:"Lichess",sub:"Chess",glyph:"♞",cat:"games",url:"https://lichess.org/",c:["#57534e","#1c1917"]},
+{id:"minecraft",name:"Minecraft",sub:"Blocky world",glyph:"⛏",cat:"games",url:"https://www.minecraft.net/",c:["#65a30d","#365314"]},
+{id:"spotify",name:"Spotify",sub:"Music",glyph:"♫",cat:"music",url:"https://open.spotify.com/",c:["#22c55e","#14532d"]},
+{id:"ytmusic",name:"YouTube Music",sub:"Songs & videos",glyph:"♪",cat:"music",url:"https://music.youtube.com/",c:["#dc2626","#450a0a"]},
+{id:"somafm",name:"SomaFM",sub:"Internet radio",glyph:"📻",cat:"music",url:"https://somafm.com/",c:["#0ea5e9","#312e81"]},
+{id:"homehub",name:"Home Hub",sub:"My dashboard",glyph:"⌂",cat:"myapps",url:GH+"HomeHub/",c:["#2563eb","#7c3aed"]},
+{id:"pianodoco",name:"PianoDOCO",sub:"Learn piano",glyph:"🎹",cat:"myapps",url:GH+"PianoDOCO/",c:["#111827","#6d28d9"]},
+{id:"radiowave",name:"RadioWave",sub:"My radio",glyph:"📡",cat:"myapps",url:GH+"RadioWave/",c:["#0891b2","#164e63"]},
+{id:"beatmaker",name:"BeatMaker",sub:"Drum machine",glyph:"🥁",cat:"myapps",url:GH+"BeatMaker/",c:["#db2777","#581c87"]},
+{id:"saimail",name:"Sai-Mail",sub:"My mail app",glyph:"✉",cat:"myapps",url:GH+"Sai-Mail/",c:["#3b82f6","#1e3a8a"]},
+{id:"mail",name:"Mail",sub:"All mailboxes",glyph:"M",cat:"myapps",url:GH+"Sai-Gmail/?v=4&choose=1",c:["#a855f7","#000000"]},
+{id:"saicams",name:"SaiCams",sub:"Home cameras",glyph:"📷",cat:"myapps",url:GH+"SaiCams/",c:["#0f766e","#042f2e"]},
+{id:"blobjump",name:"Blob Jump",sub:"My game",glyph:"🟢",cat:"myapps",url:GH+"BlobJump/",c:["#22c55e","#166534"]},
+{id:"saiapps",name:"SaiApps",sub:"20 mini apps",glyph:"▦",cat:"myapps",url:GH+"SaiApps/",c:["#f59e0b","#b45309"]},
+{id:"gts3d",name:"Grand Theft Sai 3D",sub:"3D city game",glyph:"🚗",cat:"myapps",url:GH+"GrandTheftSai3D/",c:["#16a34a","#052e16"]},
+{id:"saicard",name:"SaiCard",sub:"About me",glyph:"🪪",cat:"myapps",url:GH+"SaiCard/",c:["#2563eb","#0c1a4b"]}
+];
+const CONTINUE=[
+{name:"Space Adventure",sub:"S1 E4 · 18 min left",glyph:"🚀",pct:62,c:["#312e81","#0ea5e9"]},
+{name:"Pixel Boy Quest",sub:"Level 7 · almost there",glyph:"⭐",pct:84,c:["#7c2d12","#f59e0b"]},
+{name:"Ocean Animals",sub:"Documentary · 32 min left",glyph:"🐙",pct:35,c:["#155e75","#06b6d4"]},
+{name:"Robot Friends",sub:"S2 E1 · just started",glyph:"🤖",pct:12,c:["#581c87","#db2777"]},
+{name:"Dino World",sub:"Movie · 51 min left",glyph:"🦕",pct:48,c:["#14532d","#65a30d"]}
+];
+const FEATURED=[
+{tag:"Featured · Streaming",title:"YouTube",text:"Videos, music and your favourite creators on the big screen.",art:"▶",url:"https://www.youtube.com/",bg:"linear-gradient(120deg,#7f1d1d,#dc2626 55%,#f97316)"},
+{tag:"Featured · My Apps",title:"Grand Theft Sai 3D",text:"Your own 3D city — drive, turbo and outrun the police.",art:"🚗",url:GH+"GrandTheftSai3D/",bg:"linear-gradient(120deg,#052e16,#16a34a 55%,#0ea5e9)"},
+{tag:"Featured · Music",title:"RadioWave",text:"Your radio app with 30,000+ stations from around the world.",art:"📡",url:GH+"RadioWave/",bg:"linear-gradient(120deg,#164e63,#0891b2 55%,#7c3aed)"},
+{tag:"Featured · Games",title:"Blob Jump",text:"Bounce the slime, grab stars, beat your best height.",art:"🟢",url:GH+"BlobJump/",bg:"linear-gradient(120deg,#14532d,#22c55e 55%,#eab308)"},
+{tag:"Featured · My Apps",title:"Home Hub",text:"Your dashboard with hundreds of apps in one place.",art:"⌂",url:GH+"HomeHub/",bg:"linear-gradient(120deg,#1e3a8a,#2563eb 55%,#a855f7)"}
+];
+const COLORS=[["#8b5cf6","#ec4899"],["#2563eb","#06b6d4"],["#22c55e","#15803d"],["#f59e0b","#ea580c"],["#ef4444","#991b1b"],["#111827","#6d28d9"],["#db2777","#7c2d12"],["#0f766e","#134e4a"]];
+const THEMES=[["aurora","Aurora"],["midnight","Midnight"],["sunset","Sunset"],["forest","Forest"],["purpleblack","Purple Black"]];
+const store={
+ get(k,d){try{const v=localStorage.getItem("saiTV."+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+ set(k,v){try{localStorage.setItem("saiTV."+k,JSON.stringify(v))}catch(e){}}
+};
+let profiles=store.get("profiles",[{name:"Sai",color:0},{name:"Family",color:1},{name:"Guest",color:2}]);
+let profileIdx=Math.min(store.get("profileIdx",0),profiles.length-1);
+let custom=store.get("custom",[]);
+let settings=Object.assign({theme:"aurora",compact:false,h24:false,saver:true},store.get("settings",{}));
+function favs(){return store.get("favs."+profileIdx,["youtube","homehub","blobjump","radiowave","roblox","spotify"])}
+function setFavs(f){store.set("favs."+profileIdx,f)}
+function allApps(){return APPS.concat(custom)}
+function appById(id){return allApps().find(a=>a.id===id)}
+let toastT=null;
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2600)}
+function openApp(app){if(!app)return;toast("Opening "+app.name+"…");window.open(app.url,"_blank","noopener")}
+function tile(app){
+ const b=document.createElement("button");b.type="button";b.className="tile focusable";b.dataset.appId=app.id;
+ b.style.background="linear-gradient(135deg,"+app.c[0]+","+app.c[1]+")";
+ const isFav=favs().includes(app.id);
+ b.innerHTML='<span class="glyph"></span>'+(isFav?'<span class="star">⭐</span>':"")+'<span><span class="name"></span><br><span class="sub"></span></span>';
+ b.querySelector(".glyph").textContent=app.glyph||app.name.charAt(0).toUpperCase();
+ b.querySelector(".name").textContent=app.name;
+ b.querySelector(".sub").textContent=app.sub||"";
+ b.addEventListener("click",()=>{setFocus(b);openApp(app)});
+ b.addEventListener("contextmenu",e=>{e.preventDefault();toggleFav(app.id)});
+ let pressT=null;
+ b.addEventListener("pointerdown",()=>{pressT=setTimeout(()=>toggleFav(app.id),650)});
+ ["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>clearTimeout(pressT)));
+ return b;
+}
+function toggleFav(id){
+ let f=favs();const app=appById(id);
+ if(f.includes(id)){f=f.filter(x=>x!==id);toast("Removed "+(app?app.name:id)+" from Favourites")}
+ else{f.unshift(id);toast("⭐ Pinned "+(app?app.name:id)+" to Favourites")}
+ setFavs(f);renderRows();renderAllApps();renderSearch($("searchInput").value);
+}
+function rowEl(title,sub,apps,cls){
+ const sec=document.createElement("section");sec.className="row"+(cls?" "+cls:"");
+ const h=document.createElement("h2");h.textContent=title;
+ if(sub){const s=document.createElement("small");s.textContent=sub;h.appendChild(s)}
+ sec.appendChild(h);
+ const track=document.createElement("div");track.className="track";
+ if(!apps.length){const p=document.createElement("p");p.className="empty";p.textContent="Nothing here yet — press F on any app to pin it.";track.appendChild(p)}
+ apps.forEach(a=>track.appendChild(a));
+ sec.appendChild(track);return sec;
+}
+function renderRows(){
+ const wrap=$("rows");wrap.innerHTML="";
+ const favApps=favs().map(appById).filter(Boolean).map(tile);
+ wrap.appendChild(rowEl("⭐ Favourite Apps",profiles[profileIdx].name+"'s picks — press F to pin/unpin",favApps));
+ const cont=CONTINUE.map(item=>{
+   const b=document.createElement("button");b.type="button";b.className="tile focusable";
+   b.style.background="linear-gradient(135deg,"+item.c[0]+","+item.c[1]+")";
+   b.innerHTML='<span class="glyph"></span><span><span class="name"></span><br><span class="sub"></span><span class="bar"><i style="width:'+item.pct+'%"></i></span></span>';
+   b.querySelector(".glyph").textContent=item.glyph;b.querySelector(".name").textContent=item.name;b.querySelector(".sub").textContent=item.sub;
+   b.addEventListener("click",()=>{setFocus(b);toast("▶ Demo card — pick an app below to really watch")});
+   return b;
+ });
+ wrap.appendChild(rowEl("▶ Continue Watching","demo cards",cont,"continue"));
+ wrap.appendChild(rowEl("🎬 Streaming","sign in on each site",APPS.filter(a=>a.cat==="streaming").map(tile)));
+ wrap.appendChild(rowEl("🎮 Games","",APPS.filter(a=>a.cat==="games").map(tile)));
+ wrap.appendChild(rowEl("🎵 Music & Radio","",APPS.filter(a=>a.cat==="music").map(tile)));
+ wrap.appendChild(rowEl("💜 My Apps","made by Sai",APPS.filter(a=>a.cat==="myapps").map(tile)));
+ if(custom.length)wrap.appendChild(rowEl("➕ Added by Me","",custom.map(tile)));
+}
+function renderAllApps(){
+ const g=$("allApps");g.innerHTML="";allApps().forEach(a=>g.appendChild(tile(a)));
+}
+function renderSearch(q){
+ q=(q||"").trim().toLowerCase();
+ const g=$("searchResults");g.innerHTML="";
+ const hits=allApps().filter(a=>!q||a.name.toLowerCase().includes(q)||(a.sub||"").toLowerCase().includes(q));
+ if(!hits.length){g.innerHTML='<p class="empty">No apps match “'+q+'”. Try “you”, “radio” or “game”.</p>';return}
+ hits.forEach(a=>g.appendChild(tile(a)));
+}
+/* Hero */
+let heroIdx=0,heroTimer=null;
+function showHero(i){
+ heroIdx=(i+FEATURED.length)%FEATURED.length;const f=FEATURED[heroIdx];
+ $("hero").style.background=f.bg;$("heroTag").textContent=f.tag;$("heroTitle").textContent=f.title;
+ $("heroText").textContent=f.text;$("heroArt").textContent=f.art;
+ $("heroOpen").textContent="▶ Open "+f.title;
+ const d=$("heroDots");d.innerHTML="";
+ FEATURED.forEach((_,n)=>{const dot=document.createElement("i");if(n===heroIdx)dot.className="on";d.appendChild(dot)});
+}
+function heroAuto(){clearInterval(heroTimer);heroTimer=setInterval(()=>showHero(heroIdx+1),7000)}
+$("heroOpen").addEventListener("click",()=>{toast("Opening "+FEATURED[heroIdx].title+"…");window.open(FEATURED[heroIdx].url,"_blank","noopener")});
+$("heroNext").addEventListener("click",()=>{showHero(heroIdx+1);heroAuto()});
+
+/* Focus / remote navigation */
+let focused=null;
+function visible(el){const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&el.offsetParent!==null}
+function focusables(){
+ const open=document.querySelector(".overlay.open");
+ const root=open||document;
+ return Array.from(root.querySelectorAll(".focusable")).filter(visible);
+}
+function setFocus(el){
+ if(!el)return;
+ if(focused)focused.classList.remove("focused");
+ focused=el;el.classList.add("focused");
+ el.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"});
+}
+function moveFocus(dir){
+ const items=focusables();if(!items.length)return;
+ if(!focused||!items.includes(focused)){setFocus(items[0]);return}
+ const r=focused.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ let best=null,bestScore=Infinity;
+ items.forEach(el=>{
+  if(el===focused)return;
+  const q=el.getBoundingClientRect(),qx=q.left+q.width/2,qy=q.top+q.height/2;
+  const dx=qx-cx,dy=qy-cy;let primary,secondary;
+  if(dir==="right"){if(dx<12)return;primary=dx;secondary=Math.abs(dy)}
+  else if(dir==="left"){if(dx>-12)return;primary=-dx;secondary=Math.abs(dy)}
+  else if(dir==="down"){if(dy<12)return;primary=dy;secondary=Math.abs(dx)}
+  else{if(dy>-12)return;primary=-dy;secondary=Math.abs(dx)}
+  const score=primary+secondary*2.4;
+  if(score<bestScore){bestScore=score;best=el}
+ });
+ if(best)setFocus(best);
+}
+document.addEventListener("mouseover",e=>{
+ const t=e.target.closest&&e.target.closest(".focusable");
+ if(t&&visible(t))setFocus(t);
+});
+
+/* Overlays */
+let lastFocus=null;
+function openOverlay(id){
+ document.querySelectorAll(".overlay.open").forEach(o=>o.classList.remove("open"));
+ lastFocus=focused;$(id).classList.add("open");
+ const first=$(id).querySelector("input")||$(id).querySelector(".focusable");
+ if(first){if(first.tagName==="INPUT")first.focus();setFocus(first.classList.contains("focusable")?first:$(id).querySelector(".focusable"))}
+}
+function closeOverlays(){
+ document.querySelectorAll(".overlay.open").forEach(o=>o.classList.remove("open"));
+ if(lastFocus&&visible(lastFocus))setFocus(lastFocus);else setFocus($("heroOpen"));
+}
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",closeOverlays));
+document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)closeOverlays()}));
+$("btnSearch").addEventListener("click",()=>{renderSearch("");$("searchInput").value="";openOverlay("searchOverlay")});
+$("navApps").addEventListener("click",()=>{renderAllApps();openOverlay("appsOverlay")});
+$("navHome").addEventListener("click",()=>{closeOverlays();window.scrollTo({top:0,behavior:"smooth"});setFocus($("heroOpen"))});
+$("navGames").addEventListener("click",()=>{
+ const rows=document.querySelectorAll(".row");
+ for(const r of rows){if(r.querySelector("h2").textContent.includes("Games")){r.scrollIntoView({behavior:"smooth",block:"start"});const t=r.querySelector(".tile");if(t)setTimeout(()=>setFocus(t),350);break}}
+});
+$("searchInput").addEventListener("input",e=>renderSearch(e.target.value));
+
+/* Profiles */
+function profileAvatar(p,el){
+ const c=COLORS[p.color%COLORS.length];
+ el.style.background="linear-gradient(135deg,"+c[0]+","+c[1]+")";
+ el.textContent=(p.name||"?").trim().charAt(0).toUpperCase()||"?";
+}
+function renderProfiles(){
+ profileAvatar(profiles[profileIdx],$("btnProfile"));
+ const list=$("profileList");list.innerHTML="";
+ profiles.forEach((p,i)=>{
+  const b=document.createElement("button");b.type="button";b.className="profile focusable"+(i===profileIdx?" sel":"");
+  const av=document.createElement("span");av.className="avatar";profileAvatar(p,av);
+  const nm=document.createElement("b");nm.textContent=p.name;
+  const sm=document.createElement("small");sm.textContent=i===profileIdx?"watching now":"tap to switch";
+  b.append(av,nm,sm);
+  b.addEventListener("click",()=>{
+   profileIdx=i;store.set("profileIdx",i);renderProfiles();renderRows();syncSettingsUI();closeOverlays();
+   toast("👋 Hi "+p.name+"! Your favourites are loaded");
+  });
+  list.appendChild(b);
+ });
+}
+$("btnProfile").addEventListener("click",()=>{renderProfiles();openOverlay("profileOverlay")});
+
+/* Custom apps */
+let addColor=0;
+function renderSwatches(el,selected,onPick){
+ el.innerHTML="";
+ COLORS.forEach((c,i)=>{
+  const b=document.createElement("button");b.type="button";b.className="swatch focusable"+(i===selected?" sel":"");
+  b.style.background="linear-gradient(135deg,"+c[0]+","+c[1]+")";b.setAttribute("aria-label","Colour "+(i+1));
+  b.addEventListener("click",()=>onPick(i));el.appendChild(b);
+ });
+}
+function renderCustomList(){
+ const wrap=$("customList");wrap.innerHTML="";
+ if(!custom.length)return;
+ const h=document.createElement("h3");h.textContent="Your added apps";h.style.marginBottom="12px";wrap.appendChild(h);
+ custom.forEach(app=>{
+  const row=document.createElement("div");row.className="setrow";
+  const info=document.createElement("div");const b=document.createElement("b");b.textContent=app.name;
+  const p=document.createElement("p");p.textContent=app.url;info.append(b,p);
+  const del=document.createElement("button");del.type="button";del.className="choice focusable";del.textContent="Remove";
+  del.addEventListener("click",()=>{
+   custom=custom.filter(a=>a.id!==app.id);store.set("custom",custom);
+   setFavs(favs().filter(id=>id!==app.id));
+   renderRows();renderCustomList();toast("Removed "+app.name);
+  });
+  row.append(info,del);wrap.appendChild(row);
+ });
+}
+$("btnAdd").addEventListener("click",()=>{
+ const pick=i=>{addColor=i;renderSwatches($("addColors"),addColor,pick)};renderSwatches($("addColors"),addColor,pick);
+ renderCustomList();openOverlay("addOverlay");
+});
+$("addSave").addEventListener("click",()=>{
+ const name=$("addName").value.trim();let url=$("addUrl").value.trim();
+ if(!name||!url){toast("Type a name and a website link first");return}
+ if(!/^https?:\/\//i.test(url))url="https://"+url;
+ try{new URL(url)}catch(e){toast("That link looks wrong — check it and try again");return}
+ custom.push({id:"custom"+Date.now(),name:name,sub:"Added by me",glyph:name.charAt(0).toUpperCase(),cat:"custom",url:url,c:COLORS[addColor]});
+ store.set("custom",custom);$("addName").value="";$("addUrl").value="";
+ renderRows();renderCustomList();closeOverlays();toast("➕ "+name+" added to Sai TV");
+});
+
+/* Settings */
+function applySettings(){
+ document.body.dataset.theme=settings.theme;
+ document.body.classList.toggle("compact",!!settings.compact);
+ store.set("settings",settings);tickClock();
+}
+function syncSettingsUI(){
+ const tc=$("themeChoices");tc.innerHTML="";
+ THEMES.forEach(([id,label])=>{
+  const b=document.createElement("button");b.type="button";b.className="choice focusable"+(settings.theme===id?" sel":"");b.textContent=label;
+  b.addEventListener("click",()=>{settings.theme=id;applySettings();syncSettingsUI();toast("🎨 Theme: "+label)});
+  tc.appendChild(b);
+ });
+ $("densitySw").classList.toggle("on",!!settings.compact);
+ $("clockSw").classList.toggle("on",!!settings.h24);
+ $("saverSw").classList.toggle("on",!!settings.saver);
+ $("profileName").value=profiles[profileIdx].name;
+ renderSwatches($("profileColors"),profiles[profileIdx].color,i=>{
+  profiles[profileIdx].color=i;store.set("profiles",profiles);renderProfiles();syncSettingsUI();
+ });
+}
+$("btnSettings").addEventListener("click",()=>{syncSettingsUI();openOverlay("settingsOverlay")});
+$("densitySw").addEventListener("click",()=>{settings.compact=!settings.compact;applySettings();syncSettingsUI()});
+$("clockSw").addEventListener("click",()=>{settings.h24=!settings.h24;applySettings();syncSettingsUI()});
+$("saverSw").addEventListener("click",()=>{settings.saver=!settings.saver;applySettings();syncSettingsUI();armSaver()});
+$("profileSave").addEventListener("click",()=>{
+ const name=$("profileName").value.trim();if(name)profiles[profileIdx].name=name;
+ store.set("profiles",profiles);renderProfiles();renderRows();toast("✅ Profile saved");
+});
+$("btnFullscreen").addEventListener("click",()=>{
+ if(document.fullscreenElement)document.exitFullscreen();
+ else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();
+});
+$("btnReset").addEventListener("click",()=>{
+ if(!confirm("Reset Sai TV? Favourites, profiles, custom apps and settings on this device will be cleared."))return;
+ Object.keys(localStorage).filter(k=>k.startsWith("saiTV.")).forEach(k=>localStorage.removeItem(k));
+ location.reload();
+});
+
+/* Clock + screensaver */
+function fmtTime(d){
+ if(settings.h24)return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+ let h=d.getHours();const ap=h>=12?"PM":"AM";h=h%12||12;
+ return h+":"+String(d.getMinutes()).padStart(2,"0")+" "+ap;
+}
+function tickClock(){
+ const now=new Date();
+ $("clock").textContent=fmtTime(now);
+ $("saverClock").textContent=fmtTime(now);
+ const ds=now.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"});
+ $("dateLine").textContent=ds;$("saverDate").textContent=ds;
+}
+setInterval(tickClock,1000);
+let saverT=null;
+function armSaver(){
+ clearTimeout(saverT);
+ if(settings.saver)saverT=setTimeout(()=>$("screensaver").classList.add("open"),60000);
+}
+function wake(){
+ if($("screensaver").classList.contains("open")){$("screensaver").classList.remove("open");return true}
+ armSaver();return false;
+}
+["pointerdown","pointermove","touchstart"].forEach(ev=>document.addEventListener(ev,()=>{wake()},{passive:true}));
+
+/* Keyboard remote */
+document.addEventListener("keydown",e=>{
+ if(wake()){e.preventDefault();return}
+ const typing=/INPUT|TEXTAREA/.test(document.activeElement&&document.activeElement.tagName||"");
+ const dirs={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down"};
+ if(dirs[e.key]){
+  if(typing&&e.key!=="ArrowDown"&&e.key!=="ArrowUp")return;
+  e.preventDefault();
+  if(typing){document.activeElement.blur();const first=document.querySelector(".overlay.open .tile, .overlay.open .focusable");if(first)setFocus(first);return}
+  moveFocus(dirs[e.key]);return;
+ }
+ if(e.key==="Escape"||e.key==="Backspace"&&!typing){
+  if(document.querySelector(".overlay.open")){e.preventDefault();closeOverlays()}
+  return;
+ }
+ if(typing)return;
+ if(e.key==="Enter"&&focused){e.preventDefault();focused.click();return}
+ if((e.key==="f"||e.key==="F")&&focused&&focused.dataset.appId){toggleFav(focused.dataset.appId);return}
+ if(e.key==="/"){e.preventDefault();$("btnSearch").click()}
+});
+
+/* Gamepad (bonus) */
+let padPrev=[];
+setInterval(()=>{
+ const gp=navigator.getGamepads&&Array.from(navigator.getGamepads()).find(Boolean);
+ if(!gp)return;
+ const pressed=gp.buttons.map(b=>b.pressed);
+ const hit=i=>pressed[i]&&!padPrev[i];
+ if(hit(14))moveFocus("left");if(hit(15))moveFocus("right");
+ if(hit(12))moveFocus("up");if(hit(13))moveFocus("down");
+ if(hit(0)&&focused)focused.click();
+ if(hit(1))closeOverlays();
+ if(pressed.some(Boolean))wake();
+ padPrev=pressed;
+},90);
+
+/* Init */
+applySettings();renderProfiles();renderRows();renderAllApps();renderSearch("");
+showHero(0);heroAuto();tickClock();armSaver();
+setFocus($("heroOpen"));
+</script>
+</body>
+</html>
